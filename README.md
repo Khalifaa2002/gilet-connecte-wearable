@@ -1,40 +1,190 @@
-# TRAIL-VEST — Gilet connecté ECG / IMU / RF pour ultra-trail
+# TRAIL-VEST — Gilet connecté pour l’ultra-trail
 
-**Khalifa Bnouni** · Enseignant Anis Kammoun · ESPRIM Monastir  
-5e année Génie Électronique Embarqué et Télécommunications · Wearable Technology · 2026-2027
+**Mini-projet Wearable Technology — Smart Textile, Edge AI & Télécoms RF**
 
-**Profil A** — Endurance extrême, ultra-trail.  
-**Axe 1** — Antenne textile BLE, influence de la sueur et de la courbure.
+**Étudiant :** Khalifa Bnouni · **Enseignant :** Anis Kammoun  
+ESPRIM Monastir · 5e année Génie Électronique Embarqué et Télécommunications · 2026–2027
 
-En ultra-trail, le sportif peut rester éloigné des secours et traverser des zones à couverture intermittente. TRAIL-VEST vise à suivre des indicateurs d’effort, à alerter le porteur même en l’absence de réseau et à transmettre les alertes lorsque la liaison est disponible.
+**Profil A :** sport d’endurance extrême (ultra-trail).  
+**Axe d’innovation 1 :** antenne textile BLE et influence de la sueur et de la courbure du torse.
 
-[Rapport d’ingénierie final, 12 pages](rapport/Rapport_Gilet_Connecte_Wearable.pdf) · [Matrice de validation](VALIDATION.md) · [Dépôt GitHub du projet](https://github.com/Khalifaa2002/gilet-connecte-wearable)
+## Accès rapide
 
-## Architecture proposée
-
-| Fonction | Choix de conception |
+| Livrable | Lien |
 |---|---|
-| Calcul embarqué | nRF5340 pour l’acquisition, le traitement et la liaison BLE |
-| Instrumentation | MAX30001 pour l’ECG et la bioimpédance (BioZ), LSM6DSV16X pour les mouvements, TMP117 au contact de la peau |
-| Télécommunications | Antenne textile BLE et modem nRF9161 pour le repli cellulaire |
-| Alimentation | Batterie Li-Po de 150 mAh et circuit de gestion d’alimentation nPM1300 |
-| Edge AI | Synchronisation, prétraitement et fenêtrage des signaux, extraction de caractéristiques et inférence locale. Le rapport étudie des modèles légers CNN/SVM et une quantification INT8. |
+| Rapport de conception (12 pages) | [Consulter le PDF](rapport/Rapport_Gilet_Connecte_Wearable.pdf) |
+| Simulation 1 — Alertes locales | [Ouvrir Wokwi](https://wokwi.com/projects/480505323576424449) |
+| Simulation 2 — ESP32 et MQTT | [Ouvrir Wokwi](https://wokwi.com/projects/480500763758717953) |
+| Résultats, preuves et limites | [Matrice de validation](VALIDATION.md) |
+| Dépôt du projet | [GitHub](https://github.com/Khalifaa2002/gilet-connecte-wearable) |
 
-Cette architecture reste au stade de la conception. Les deux maquettes Wokwi utilisent un ESP32 et des entrées synthétiques pour démontrer les alertes locales et la télémétrie MQTT. La réalisation du prototype physique ainsi que l’entraînement et le déploiement du modèle Edge AI restent à faire.
+## 1. Description du projet
 
-## Résultats principaux
+### Contexte et problématique
+
+Un coureur d’ultra-trail peut évoluer pendant de nombreuses heures dans des zones isolées. Une chute, une anomalie du rythme cardiaque ou une chaleur excessive peuvent survenir alors que la couverture réseau est intermittente. Comment surveiller l’effort du sportif et lui signaler un risque sans dépendre en permanence d’une connexion ?
+
+### Objectif et solution proposée
+
+TRAIL-VEST propose un gilet instrumenté capable d’acquérir des données physiologiques (activité cardiaque, respiration et température cutanée) et biomécaniques (mouvements et chocs), de les analyser localement et d’avertir le porteur. Une antenne textile BLE transmet les informations au smartphone. Un modem cellulaire est prévu pour le repli et les SOS lorsque le réseau correspondant est disponible.
+
+Le textile contient les électrodes, la bande d’élongation thoracique, l’antenne et les pistes conductrices. Le pod électronique, placé au sternum, regroupe l’acquisition, le traitement, les capteurs intégrés, la communication et la batterie. Il est amovible pour permettre le lavage du textile sans exposer l’électronique.
+
+> **Périmètre réel :** ce projet est un dossier de conception d’architecture système préliminaire (SDD), accompagné de deux maquettes fonctionnelles ESP32 sur Wokwi. Les capteurs du gilet cible, l’antenne, le pipeline Edge AI et le pod n’ont pas été fabriqués ni validés physiquement. Les maquettes utilisent des entrées synthétiques et des règles logicielles. Le projet n’est pas un dispositif médical.
+
+## 2. Cahier des charges
+
+| Exigence | Objectif de conception |
+|---|---|
+| Autonomie | Au moins 48 h |
+| Masse du pod | Moins de 60 g (objectif interne : moins de 45 g) |
+| Étanchéité | IP67 à vérifier sur le pod |
+| Calcul Edge AI | Moins de 100 ms par cycle de 2 s |
+| Sécurité RF | DAS inférieur à 2 W/kg sur 10 g, à vérifier |
+| Lavabilité | Pod amovible, 30 cycles de lavage textile à 30 °C visés |
+
+Les exigences détaillées, leurs critères d’acceptation et le plan d’essais figurent dans le [rapport](rapport/Rapport_Gilet_Connecte_Wearable.pdf), p. 1–2 et 11.
+
+## 3. Étapes du travail réalisé
+
+| Étape | Travail effectué | Résultat / preuve |
+|---|---|---|
+| 1. Spécifications | Choix du profil ultra-trail, des risques et des exigences | Rapport p. 1–2 |
+| 2. Instrumentation | Sélection des capteurs, conditionnement et intégration textile | Rapport p. 3–4 |
+| 3. Architecture | Choix du nRF5340, des interfaces et du pod amovible | Rapport p. 2–4 |
+| 4. Edge AI | Conception du pipeline, modèles légers et budget temporel | Rapport p. 5–6 ; non déployé |
+| 5. Télécoms et innovation | Étude BLE, repli cellulaire et désaccord de l’antenne textile | Rapport p. 6–10 ; résultats analytiques |
+| 6. Énergie | Dimensionnement de la batterie et quatre scénarios de consommation | [Script Python](calculs/bilan_energetique.py) · [CSV](calculs/autonomie.csv) |
+| 7. Simulation locale | Maquette ESP32 : pré-alertes, confirmation, annulation | [Wokwi Partie 1](https://wokwi.com/projects/480505323576424449) |
+| 8. Simulation IoT | Acquisition, alertes, tâche réseau FreeRTOS et MQTT | [Wokwi Partie 2](https://wokwi.com/projects/480500763758717953) |
+| 9. Validation | Captures, journal Wi-Fi, test C++ et reproduction du CSV | [VALIDATION.md](VALIDATION.md) |
+| 10. Documentation | Rapport final, guides des simulations et versionnage Git | Dépôt GitHub |
+
+## 4. Architecture du gilet cible
+
+```mermaid
+flowchart LR
+    A[Électrodes ECG et BioZ] --> B[MAX30001]
+    C[Bande thoracique] --> D[Pont et amplification]
+    E[IMU et TMP117] --> F[nRF5340]
+    B --> F
+    D --> F
+    F --> G[Alerte haptique locale]
+    F --> H[Antenne textile BLE]
+    H --> I[Smartphone]
+    F --> J[nRF9161 LTE-M / NB-IoT + GNSS]
+    K[Li-Po 150 mAh et nPM1300] --> F
+```
+
+*Schéma fonctionnel simplifié de la conception cible ; voir le schéma complet et les alimentations dans le rapport, p. 2–3.*
+
+| Élément | Fonction | Intégration proposée |
+|---|---|---|
+| Électrodes sèches Ag-nylon + MAX30001 | Acquisition ECG et bioimpédance respiratoire | Électrodes au bas du sternum ; AFE dans le pod |
+| Bande d’élongation thoracique | Suivi complémentaire de la respiration | Textile au niveau du thorax |
+| LSM6DSV16X (IMU 6 axes) | Mouvements, cadence et chocs | Pod au sternum |
+| TMP117 | Température cutanée locale | Face interne du pod, au contact de la peau |
+| nRF5340 | Acquisition, calcul embarqué et BLE | Pod amovible |
+| Antenne patch textile 2,45 GHz | Liaison BLE | Textile au-dessus du pod |
+| nRF9161 | Repli LTE-M / NB-IoT et GNSS | Pod, antenne cellulaire FPC séparée |
+| Li-Po 150 mAh + nPM1300 | Alimentation et recharge | Pod ; recharge hors du gilet |
+
+Interfaces retenues : SPI (AFE et IMU), I²C (température, haptique et PMIC), UART (modem), QSPI (flash), signaux analogiques pour les électrodes et la bande thoracique. Le rail 3 V alimente notamment le MCU, l’IMU et la flash ; le rail 1,8 V alimente l’AFE et le TMP117 ; le modem est alimenté sur VBAT. L’I²S n’est pas utilisé dans cette architecture (aucune chaîne audio prévue).
+
+### Traitement Edge AI proposé
+
+1. Acquérir et synchroniser les signaux (fenêtre de 4 s, pas de 2 s).
+2. Filtrer le bruit et les artefacts de mouvement.
+3. Extraire les caractéristiques ECG et IMU (QRS, intervalles RR, cadence, etc.).
+4. Analyser : CNN 1D pour le rythme ECG, SVM pour la fatigue, filtre de Kalman pour l’estimation indirecte de la température centrale.
+5. Appliquer les règles de confirmation et déclencher l’alerte locale ; transmettre si la liaison est disponible.
+
+La quantification INT8 est une stratégie proposée. L’entraînement, la quantification effective, la mesure de latence et le déploiement sur nRF5340 restent à réaliser. Les seuils physiologiques sont des hypothèses à valider, pas des critères de diagnostic.
+
+### Innovation personnelle : antenne textile
+
+L’eau absorbée par le feutre modifie sa permittivité et augmente les pertes. Dans le modèle analytique, la fréquence de résonance passe de 2,450 GHz à sec à 2,365 GHz pour 2 % d’eau, en dehors de la bande BLE (2,402–2,480 GHz). La courbure tend à déplacer la résonance vers les fréquences plus élevées.
+
+Le feutre hydrophobe scellé est retenu comme compromis proposé entre souplesse et limitation de l’humidité. Les résultats Monte Carlo historiques indiquent une indisponibilité de 59 % pour le feutre nu, 4,3 % pour le feutre scellé et 2,1 % pour la mousse à cellules fermées. Le script, la graine et les données brutes d’origine ne sont pas disponibles : ces valeurs restent à reproduire et ne constituent pas une validation RF. Voir le rapport, p. 8–10.
+
+## 5. Simulations Wokwi : réalisation pratique
+
+Les deux maquettes utilisent un ESP32 pour vérifier la logique fonctionnelle sans matériel physique. Elles ne reproduisent pas le matériel nRF5340/nRF9161 ni les signaux physiologiques réels du gilet cible.
+
+### Partie 1 — Alertes locales et temporisations
+
+[Ouvrir la simulation](https://wokwi.com/projects/480505323576424449) · [Guide](simulation-partie1/README.md) · [Code](simulation-partie1/sketch.ino) · [Montage](simulation-partie1/diagram.json) · [Bibliothèques](simulation-partie1/libraries.txt)
+
+- Deux potentiomètres simulent l’élongation et la température.
+- Trois boutons représentent un choc, une anomalie ECG et l’annulation.
+- Les LEDs verte, jaune et rouge représentent l’état normal, la pré-alerte et l’alerte confirmée ; le buzzer représente l’alerte locale.
+
+| Scénario testé | Résultat observé / vérifié | Preuve |
+|---|---|---|
+| État normal | 33,3 °C ; LED verte | [Capture](captures/partie1/etat-normal.png) |
+| Chute simulée | Confirmation après 30 s | [Capture](captures/partie1/alerte-chute-confirmee.png) |
+| Anomalie ECG simulée | Confirmation après 6 s | [Capture](captures/partie1/alerte-ecg.png) |
+| Température élevée | 42 °C ; confirmation après 120 s continues à ≥ 39 °C | [Capture](captures/partie1/alerte-thermique-confirmee.png) |
+| Annulation | Message « Alertes annulees. » ; 35,6 °C ; retour à l’état normal | [Capture](captures/partie1/alerte-thermique-apres-annulation.png) |
+| Interruption thermique | Le délai repart de zéro si la température repasse sous 39 °C avant confirmation | [Test C++](tests/test_partie1.cpp) ; aucune capture dédiée |
+
+Le test C++ sur PC inclut le sketch final et simule les entrées et l’horloge Arduino. Résultat : **PASS**. Les temporisations Wokwi sont distinctes des latences estimées de la chaîne physiologique complète (par exemple, environ 8 s pour l’alerte ECG du système cible contre 6 s dans la maquette).
+
+### Partie 2 — Acquisition et télémétrie MQTT
+
+[Ouvrir la simulation](https://wokwi.com/projects/480500763758717953) · [Guide](simulation-partie2/README.md) · [Code](simulation-partie2/sketch.ino) · [Montage](simulation-partie2/diagram.json) · [Bibliothèques](simulation-partie2/libraries.txt)
+
+Le potentiomètre simule le pouls et le DHT22 fournit une température ambiante et une humidité simulées. Toutes les 2 s, l’ESP32 acquiert les données et décide localement si une alerte doit être activée. Une tâche réseau FreeRTOS séparée gère le Wi-Fi et MQTT ; une file de longueur 1 transmet le dernier échantillon. Les seuils de la maquette sont un pouls > 140 bpm ou une température ≥ 39 °C.
+
+| Scénario testé | Résultat | Preuve |
+|---|---|---|
+| État normal | 86 bpm, 32 °C, `alarm:false` | [Capture](captures/partie2/etat-normal-mqtt.png) |
+| Pouls élevé seul | 180 bpm, 32 °C, `alarm:true` | [Capture](captures/partie2/pouls-eleve-seul-mqtt.png) |
+| Température élevée seule | 86 bpm, 40,70 °C, `alarm:true` | [Capture](captures/partie2/temperature-elevee-seule-mqtt.png) |
+| Absence de Wi-Fi | SSID inexistant ; alerte locale maintenue à 44,30 °C ; aucun message MQTT reçu | [Journal](captures/partie2/perte-wifi-et-reprise-apres-redemarrage.txt) |
+| Reprise MQTT | SSID restauré puis redémarrage ; télémétrie reçue à 86 bpm, 44,30 °C | [Capture](captures/partie2/reprise-wifi-mqtt-apres-redemarrage.png) |
+
+**Configuration MQTT de démonstration :**
+
+- Broker public : `broker.hivemq.com:1883` ; QoS 0 ; pas de TLS.
+- Topic : `wearable/esprit/khalifa-demo-742/telemetry`.
+- Champs JSON : `pulse`, `temperature`, `humidity`, `alarm`, `sensor_ok`.
+- Données synthétiques uniquement ; ne pas transmettre de données personnelles ou médicales sur ce broker public.
+
+L’essai de reprise a été réalisé après restauration du SSID et redémarrage. La reconnexion automatique sans redémarrage et le cas `sensor_ok:false` restent à tester.
+
+### Comment lancer la démonstration
+
+1. Ouvrir le lien Wokwi de la partie souhaitée, puis cliquer sur **Start simulation**.
+2. Partie 1 : observer l’état normal, simuler un choc ou une anomalie ECG, attendre la confirmation, puis annuler. Pour la chaleur, maintenir la température au-dessus du seuil pendant le délai prévu.
+3. Partie 2 : observer le moniteur série ; utiliser un client MQTT abonné au topic indiqué pour visualiser les messages du broker. Modifier le pouls ou la température et observer les LEDs, le buzzer et `alarm`.
+4. Comparer les résultats aux captures finales et à la [matrice de validation](VALIDATION.md).
+
+Pour recréer les maquettes, créer deux projets ESP32 Arduino distincts sur [Wokwi](https://wokwi.com/), copier les fichiers `sketch.ino` et `diagram.json` correspondants et ajouter les bibliothèques de la Partie 2 indiquées dans `libraries.txt` via **Library Manager**. [Documentation Wokwi sur les bibliothèques](https://docs.wokwi.com/guides/libraries).
+
+## 6. Bilan énergétique et résultats
+
+| Scénario | Autonomie estimée |
+|---|---:|
+| S1 — Nominal | 268,94 h |
+| S2 — Repli cellulaire | 205,25 h |
+| S3 — BLE dégradé | 114,30 h |
+| S4 — Repli dégradé | 87,23 h |
+
+Le scénario S4 cumule le repli cellulaire, le froid, le vieillissement et une marge de courant. Le calcul de capacité minimale pour 48 h donne 82,54 mAh. Une cellule Li-Po de 150 mAh est retenue. Le CSV de référence a été reproduit octet pour octet lors de la validation du script Python.
 
 | Indicateur | Résultat | Nature |
 |---|---:|---|
 | Autonomie cible | 48 h | Exigence |
-| Autonomie S4, repli dégradé | 87,23 h | Estimation analytique |
-| Capacité minimale | 82,54 mAh | Calcul sous les hypothèses S4 |
+| Autonomie S4 | 87,23 h | Estimation analytique |
+| Capacité minimale S4 | 82,54 mAh | Calcul sous hypothèses |
 | Batterie retenue | 150 mAh | Choix de conception |
 | Masse du pod | 26,4 g | Estimation |
 | Latence Edge AI, surcoûts inclus | ≈ 45 ms | Estimation |
 | Test C++ Partie 1 | PASS | Test logiciel sur PC |
+| Télémétrie MQTT | Reçue, y compris après redémarrage | Simulation |
 
-## Organisation du dépôt
+## 7. Organisation du dépôt
 
 ```text
 gilet-connecte-wearable/
@@ -80,21 +230,7 @@ gilet-connecte-wearable/
 
 Les captures finales sont réparties par maquette. Le dossier [captures/historiques](captures/historiques) conserve les quatre images de la version initiale. Les essais de la version finale et leurs preuves figurent dans la [matrice de validation](VALIDATION.md).
 
-## Simulations Wokwi
-
-| Maquette | Rôle | Mode d’emploi et fichiers |
-|---|---|---|
-| Partie 1 | Pré-alertes, délais de confirmation et annulation | [Guide](simulation-partie1/README.md) · [Sketch](simulation-partie1/sketch.ino) · [Schéma](simulation-partie1/diagram.json) · [Bibliothèques](simulation-partie1/libraries.txt) |
-| Partie 2 | Alertes locales, Wi-Fi et publication MQTT | [Guide](simulation-partie2/README.md) · [Sketch](simulation-partie2/sketch.ino) · [Schéma](simulation-partie2/diagram.json) · [Bibliothèques](simulation-partie2/libraries.txt) |
-
-Dans [Wokwi](https://wokwi.com/), créer un projet ESP32 Arduino distinct pour chaque partie. Copier le sketch et le diagramme de la ligne correspondante dans les onglets `sketch.ino` et `diagram.json`. La Partie 1 utilise les bibliothèques intégrées. Pour la Partie 2, ajouter les deux bibliothèques indiquées dans `libraries.txt` via **Library Manager** et vérifier le fichier généré. Cliquer sur **Start simulation** et ouvrir le moniteur série. [Documentation Wokwi sur les bibliothèques](https://docs.wokwi.com/guides/libraries)
-
-### Liens de partage Wokwi
-
-- [Partie 1 — Alertes locales et temporisations](https://wokwi.com/projects/480505323576424449)
-- [Partie 2 — Acquisition locale et télémétrie MQTT](https://wokwi.com/projects/480500763758717953)
-
-## Reproduire les résultats sur PC
+## 8. Reproduire les résultats sur PC
 
 Exécuter les commandes PowerShell depuis la racine du projet. Les vérifications utilisent Python et le compilateur MSVC x64 déjà installés.
 
@@ -154,6 +290,17 @@ try {
 }
 ```
 
-## Limites et perspectives
+## 9. Limites et perspectives
 
-Les scénarios Wokwi vérifient les décisions du logiciel à partir de données synthétiques. Sur un prototype porté, il reste à caractériser l’acquisition des signaux, la consommation réelle, l’antenne sous sueur et courbure, le DAS, l’étanchéité et la lavabilité. Il reste aussi à entraîner et quantifier le modèle Edge AI, puis à mesurer sa latence embarquée. L’indice d’asymétrie de foulée reste une piste exploratoire. Les résultats Monte Carlo historiques sont à reproduire à partir des sources de calcul. Les limites de validation des deux maquettes sont détaillées dans la [matrice de validation](VALIDATION.md).
+- Les capteurs réels, le conditionnement analogique, la synchronisation et la qualité des signaux doivent être vérifiés sur banc et sur prototype porté.
+- L’entraînement, la quantification INT8 effective et le déploiement Edge AI restent à réaliser. L’indice d’asymétrie de foulée reste exploratoire.
+- L’autonomie, la masse, la latence, les performances RF, le DAS, l’IP67 et la lavabilité ne sont pas des mesures expérimentales. Les essais de consommation, de radio et de lavage restent à effectuer.
+- Les résultats Monte Carlo historiques doivent être reproduits avant de conclure sur la disponibilité de l’antenne.
+- La compilation ESP32 locale a été bloquée par le lancement du compilateur Xtensa sous Windows. Les scénarios Wokwi ont été exécutés ; le test C++ hôte a réussi.
+- La reconnexion MQTT automatique en cours d’exécution et le défaut `sensor_ok:false` ne sont pas encore validés.
+
+Le plan d’essais complet est disponible dans le [rapport](rapport/Rapport_Gilet_Connecte_Wearable.pdf) et la [matrice de validation](VALIDATION.md).
+
+## 10. Conclusion
+
+TRAIL-VEST combine une proposition de gilet instrumenté, une étude de traitement local, un dimensionnement énergétique et une étude d’antenne textile. Les deux maquettes Wokwi démontrent la logique d’alerte et la télémétrie MQTT sur données simulées. La prochaine étape est la réalisation d’un prototype physique et la validation expérimentale des performances de conception.
