@@ -1,0 +1,13 @@
+Test de perte réseau et de reprise MQTT — 06/12/2026
+
+Perte réseau simulée en remplaçant temporairement le SSID par un nom inexistant.
+Observations rapportées : les mesures locales continuent ; à 44,30 °C, le moniteur affiche « ALERTE : temperature anormale » ; l'auteur confirme que la LED rouge est allumée et que le buzzer sonne. Aucune publication MQTT n'est reçue pendant la coupure.
+
+Après restauration de WIFI_SSID = Wokwi-GUEST, le moniteur affiche :
+Wi-Fi connecte.
+Adresse IP : 10.10.0.2
+MQTT connecte.
+MQTT publie sur wearable/esprit/khalifa-demo-742/telemetry :
+{"pulse":86,"temperature":44.30,"humidity":50.00,"alarm":true,"sensor_ok":true}
+
+Le test confirme la continuité de l'alerte locale et la reprise de la télémétrie après retour du réseau. Les valeurs sont synthétiques.

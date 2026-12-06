@@ -1,0 +1,79 @@
+# Validation de TRAIL-VEST
+
+Les preuves concernent la [Partie 1, alertes locales](simulation-partie1/README.md), la [Partie 2, télémétrie](simulation-partie2/README.md) et les calculs du [rapport final](rapport/Rapport_Gilet_Connecte_Wearable.pdf). Les essais Wokwi ont été effectués par l’auteur sur des entrées synthétiques. Les temps de confirmation sont les délais du logiciel. Les captures fixes documentent les états observés.
+
+## Projets Wokwi de référence
+
+- [Partie 1 — Alertes locales et temporisations](https://wokwi.com/projects/480505323576424449)
+- [Partie 2 — Acquisition locale et télémétrie MQTT](https://wokwi.com/projects/480500763758717953)
+
+Les deux projets sont consultables sans compte. Les montages correspondent aux schémas locaux. Le sketch de la Partie 1 est identique. Celui de la Partie 2 présente des différences de commentaires et de mise en forme, dont les accolades de certains blocs à instruction unique. La comparaison du code et des montages a été effectuée en lecture seule.
+
+## Essais Wokwi avec capture finale
+
+| Partie | Scénario validé | Résultat documenté | Preuve |
+|---|---|---|---|
+| 1 | État normal | 33,3 °C, LED verte | [Capture](captures/partie1/etat-normal.png) |
+| 1 | Chute simulée | Alerte après 30 s sans annulation, envoi BLE/SOS simulé dans le journal série | [Capture](captures/partie1/alerte-chute-confirmee.png) |
+| 1 | Anomalie ECG simulée | Confirmation après 6 s, envoi BLE simulé dans le journal série | [Capture](captures/partie1/alerte-ecg.png) |
+| 1 | Alerte thermique | 42 °C, confirmation après 120 s continues à 39 °C ou plus | [Capture](captures/partie1/alerte-thermique-confirmee.png) |
+| 1 | Annulation | Retour à l’état normal, LED verte, message d’annulation | [Capture](captures/partie1/alerte-thermique-apres-annulation.png) |
+| 2 | État normal | 86 bpm, 32 °C, LED verte, `alarm:false` | [Capture MQTT](captures/partie2/etat-normal-mqtt.png) |
+| 2 | Pouls élevé seul | 180 bpm, 32 °C, LED jaune, buzzer, `alarm:true` | [Capture MQTT](captures/partie2/pouls-eleve-seul-mqtt.png) |
+| 2 | Température élevée seule | 86 bpm, 40,70 °C, LED rouge, buzzer, `alarm:true` | [Capture MQTT](captures/partie2/temperature-elevee-seule-mqtt.png) |
+| 2 | Reprise après restauration du SSID et redémarrage | 86 bpm, 44,30 °C, publication MQTT reprise, `alarm:true` | [Capture MQTT](captures/partie2/reprise-wifi-mqtt-apres-redemarrage.png) |
+
+La télémétrie de ces quatre captures de Partie 2 contient `pulse`, `temperature`, `humidity`, `alarm` et `sensor_ok`. Dans les quatre scénarios, l’humidité est de 50 % et `sensor_ok:true`.
+
+## Essais confirmés sans capture dédiée
+
+| Partie | Scénario | Résultat et preuve |
+|---|---|---|
+| 1 | Interruption thermique en cours de temporisation | Une baisse sous 39 °C avant la confirmation réinitialise le délai. Résultat confirmé par l’auteur et couvert par le [test hôte C++](tests/test_partie1.cpp). |
+| 2 | Démarrage sans Wi-Fi avec un SSID invalide | Avec 86 bpm et 44,30 °C simulés, le moniteur série indique l’alerte thermique. L’auteur confirme la LED rouge et le buzzer actifs et l’absence de réception MQTT. Le [journal de l’essai](captures/partie2/perte-wifi-et-reprise-apres-redemarrage.txt) détaille la procédure et la reprise après redémarrage. |
+
+## Contrôles reproductibles sur PC
+
+| Contrôle | Résultat vérifié |
+|---|---|
+| Compilation du [test C++](tests/test_partie1.cpp) avec MSVC x64 | Code de retour 0 |
+| Exécution du test C++ | Code de retour 0 et résultat PASS |
+| Exécution du [script Python](calculs/bilan_energetique.py) sur une copie temporaire | Code de retour 0, quatre scénarios régénérés |
+| Comparaison au [CSV de référence](calculs/autonomie.csv) | Identité octet pour octet et même empreinte SHA-256 |
+
+Le test C++ inclut le [sketch définitif de la Partie 1](simulation-partie1/sketch.ino). Les assertions couvrent l’initialisation thermique au démarrage, les confirmations à 30 s et 6 s, l’annulation, la confirmation thermique à 120 s et le redémarrage du délai après interruption.
+
+```text
+PASS : pente initiale, chute 30 s, ECG 6 s, annulation, thermique 120 s et interruption du delai.
+```
+
+Les [commandes de reproduction](README.md#reproduire-les-résultats-sur-pc) isolent les artefacts dans un dossier temporaire.
+
+## Estimations énergétiques
+
+| Scénario | Autonomie estimée |
+|---|---:|
+| S1 — Nominal | 268,94 h |
+| S2 — Repli cellulaire | 205,25 h |
+| S3 — BLE dégradé | 114,30 h |
+| S4 — Repli dégradé | 87,23 h |
+
+Capacité nominale minimale calculée de **82,54 mAh** pour la cible de 48 h en S4. Énergie nominale de **0,555 Wh** pour une cellule de 150 mAh à 3,7 V. Les valeurs sont issues du modèle analytique. Le PDF arrondit certaines valeurs dans ses tableaux.
+
+## Limites de validation
+
+| Élément | Statut |
+|---|---|
+| Compilation locale ESP32 | Bloquée au lancement de Xtensa sous Windows. Le test MSVC porte sur la logique de la Partie 1 sur PC. |
+| Défaut DHT22 et `sensor_ok:false` | Comportement prévu dans le code, essai Wokwi restant à réaliser. |
+| Reconnexion automatique Wi-Fi/MQTT après une coupure pendant l’exécution | Essai restant à réaliser. Le test documenté couvre la reprise après restauration du SSID et redémarrage. |
+| Autonomie physique | Estimation analytique, mesure sur prototype à réaliser. |
+| Mesures RF et DAS | Estimations de conception, caractérisation à réaliser. |
+| Edge AI | Pipeline proposé. Entraînement, quantification effective, déploiement et mesure de la latence sur la cible restent à réaliser. |
+| Monte Carlo historique | Résultats historiques non reproduits. Script, graine et données brutes d’origine indisponibles. |
+| IP67 et lavabilité réelle | Essais sur prototype à réaliser. |
+| Validation médicale | Aucune validation clinique réalisée. |
+
+## Captures historiques
+
+Les quatre images de [captures/historiques](captures/historiques) documentent la version initiale, dont l’essai combiné de dépassement du pouls et de la température. Elles sont conservées à titre d’archive. La matrice ci-dessus s’appuie sur les captures finales et le journal d’essai.

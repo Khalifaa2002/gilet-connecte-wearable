@@ -94,42 +94,6 @@
       "attrs": {
         "volume": "0.3"
       }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btnChoc",
-      "top": 170,
-      "left": 220,
-      "attrs": {
-        "label": "Choc",
-        "key": "F",
-        "bounce": "0",
-        "color": "red"
-      }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btnECG",
-      "top": 240,
-      "left": 220,
-      "attrs": {
-        "label": "ECG",
-        "key": "A",
-        "bounce": "0",
-        "color": "blue"
-      }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btnCancel",
-      "top": 310,
-      "left": 220,
-      "attrs": {
-        "label": "Annuler",
-        "key": "C",
-        "bounce": "0",
-        "color": "green"
-      }
     }
   ],
   "connections": [
@@ -231,42 +195,6 @@
     ],
     [
       "buzzer:1",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "btnChoc:1.l",
-      "esp:D18",
-      "blue",
-      []
-    ],
-    [
-      "btnChoc:2.l",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "btnECG:1.l",
-      "esp:D19",
-      "blue",
-      []
-    ],
-    [
-      "btnECG:2.l",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "btnCancel:1.l",
-      "esp:D23",
-      "blue",
-      []
-    ],
-    [
-      "btnCancel:2.l",
       "esp:GND.1",
       "black",
       []

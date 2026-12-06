@@ -59,6 +59,7 @@ void setup() {
   pinMode(LED_RED, OUTPUT);
   pinMode(BUZZER, OUTPUT);
 
+  tempAtLastCheck = 30.0f + (analogRead(PIN_TEMP) / 4095.0f) * 12.0f;
   lastTempCheck = millis();
 
   Serial.println("Simulation du gilet connecte demarree.");
@@ -100,6 +101,8 @@ void loop() {
   // Un appui annule les alertes.
   if (lastCancelButton == HIGH && cancelButton == LOW) {
     resetAlerts();
+    tempAtLastCheck = tempC;
+    lastTempCheck = now;
   }
 
   lastFallButton = fallButton;

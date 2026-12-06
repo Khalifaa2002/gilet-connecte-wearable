@@ -2,11 +2,14 @@
 #include <PubSubClient.h>
 #include <WiFi.h>
 #include <math.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include <freertos/queue.h>
 
 // Partie 2 : surveillance simulee et telemetrie MQTT.
 // Les entrees sont des simulateurs Wokwi, pas des capteurs medicaux.
 constexpr int PIN_PULSE = 34;  // potentiometre : pouls simule, 40 a 180 bpm
-constexpr int PIN_DHT = 15;     // DHT22 : temperature ambiante et humidite simulees
+constexpr int PIN_DHT = 15;    // DHT22 : temperature ambiante et humidite simulees
 constexpr int PIN_BUZZER = 27;
 constexpr int LED_NORMAL = 26;
 constexpr int LED_PULSE = 25;  // jaune : pouls eleve
@@ -28,37 +31,16 @@ unsigned long lastMqttAttemptMs = 0;
 constexpr unsigned long SAMPLE_PERIOD_MS = 2000;
 constexpr unsigned long MQTT_RETRY_MS = 5000;
 
-void connectWiFi() {
-  if (WiFi.status() == WL_CONNECTED) return;
-  Serial.print("Connexion au Wi-Fi Wokwi");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
-  const unsigned long started = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - started < 15000) {
-    delay(250);
-    Serial.print('.');
-  }
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nWi-Fi connecte.");
-    Serial.print("Adresse IP : ");
-    Serial.println(WiFi.localIP());
-  } else {
-    Serial.println("\nWi-Fi indisponible : les alertes locales restent actives.");
-  }
-}
-
-void connectMqttIfNeeded() {
-  if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
-  if (millis() - lastMqttAttemptMs < MQTT_RETRY_MS) return;
-  lastMqttAttemptMs = millis();
-  Serial.print("Connexion MQTT... ");
-  String clientId = "wokwi-gilet-" + String((uint32_t)ESP.getEfuseMac(), HEX);
-  if (mqtt.connect(clientId.c_str())) {
-    Serial.println("OK");
-  } else {
-    Serial.print("echec, code ");
-    Serial.println(mqtt.state());
-  }
-}
+// Une seule tâche possède WiFiClient et PubSubClient.
+// Les alertes locales restent indépendantes de la connexion réseau.
+struct Telemetry {
+  int pulse;
+  float temperature;
+  float humidity;
+  bool sensorOk;
+  bool alarm;
+};
+QueueHandle_t telemetryQueue = nullptr;
 
 void publishTelemetry(int pulseBpm, float temperatureC, float humidityPct,
                       bool sensorOk, bool alarm) {
@@ -82,6 +64,7 @@ void publishTelemetry(int pulseBpm, float temperatureC, float humidityPct,
            "{\"pulse\":%d,\"temperature\":%s,\"humidity\":%s,\"alarm\":%s,\"sensor_ok\":%s}",
            pulseBpm, tempText, humidityText,
            alarm ? "true" : "false", sensorOk ? "true" : "false");
+
   if (mqtt.publish(MQTT_TOPIC, payload)) {
     Serial.print("MQTT publie sur ");
     Serial.print(MQTT_TOPIC);
@@ -92,49 +75,143 @@ void publishTelemetry(int pulseBpm, float temperatureC, float humidityPct,
   }
 }
 
+void networkTask(void*) {
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setBufferSize(256);
+  mqtt.setSocketTimeout(2);
+
+  unsigned long lastWifi = millis();
+  bool wifiWasConnected = false;
+
+  for (;;) {
+    const unsigned long now = millis();
+
+    if (WiFi.status() != WL_CONNECTED) {
+      wifiWasConnected = false;
+
+      if (now - lastWifi >= 15000) {
+        lastWifi = now;
+        Serial.printf("Statut Wi-Fi : %d\n", WiFi.status());
+        Serial.println("Tentative de reconnexion Wi-Fi...");
+        WiFi.reconnect();
+      }
+    } else {
+      if (!wifiWasConnected) {
+        wifiWasConnected = true;
+        Serial.println("Wi-Fi connecte.");
+        Serial.print("Adresse IP : ");
+        Serial.println(WiFi.localIP());
+      }
+
+      if (!mqtt.connected() &&
+          (lastMqttAttemptMs == 0 ||
+           now - lastMqttAttemptMs >= MQTT_RETRY_MS)) {
+        lastMqttAttemptMs = now;
+        String clientId = "wokwi-gilet-" +
+                          String((uint32_t)ESP.getEfuseMac(), HEX);
+
+        if (mqtt.connect(clientId.c_str())) {
+          Serial.println("MQTT connecte.");
+        } else {
+          Serial.printf("MQTT indisponible, code %d\n", mqtt.state());
+        }
+      }
+
+      if (mqtt.connected()) {
+        mqtt.loop();
+
+        Telemetry sample;
+        if (xQueueReceive(telemetryQueue, &sample, 0) == pdTRUE) {
+          publishTelemetry(sample.pulse, sample.temperature,
+                           sample.humidity, sample.sensorOk, sample.alarm);
+        }
+      }
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(50));
+  }
+}
+
 void setup() {
   Serial.begin(115200);
   analogReadResolution(12);
   dht.setup(PIN_DHT, DHTesp::DHT22);
+
   pinMode(LED_NORMAL, OUTPUT);
   pinMode(LED_PULSE, OUTPUT);
   pinMode(LED_TEMP, OUTPUT);
   pinMode(PIN_BUZZER, OUTPUT);
-  mqtt.setServer(MQTT_HOST, MQTT_PORT);
-  mqtt.setBufferSize(256);
 
   Serial.println("Smart Vest - simulation Partie 2");
-  connectWiFi();
+
+  // Demarrage initial du Wi-Fi ; la tache reseau gere ensuite la reconnexion.
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
+  WiFi.setAutoReconnect(true);
+  Serial.println("Connexion au reseau Wokwi-GUEST...");
+
+  telemetryQueue = xQueueCreate(1, sizeof(Telemetry));
+
+  if (!telemetryQueue ||
+      xTaskCreatePinnedToCore(networkTask, "mqtt", 6144, nullptr, 1,
+                              nullptr, 0) != pdPASS) {
+    Serial.println("Tache reseau indisponible; alertes locales maintenues.");
+    if (telemetryQueue) {
+      vQueueDelete(telemetryQueue);
+      telemetryQueue = nullptr;
+    }
+  }
 }
 
 void loop() {
-  connectWiFi();
-  connectMqttIfNeeded();
-  mqtt.loop();
-
   const unsigned long now = millis();
-  if (now - lastSampleMs < SAMPLE_PERIOD_MS) return;
+  if (now - lastSampleMs < SAMPLE_PERIOD_MS) {
+    delay(10);
+    return;
+  }
   lastSampleMs = now;
 
   const int rawPulse = analogRead(PIN_PULSE);
   const int pulseBpm = 40 + (int)lroundf((rawPulse / 4095.0f) * 140.0f);
   const TempAndHumidity reading = dht.getTempAndHumidity();
-  const bool sensorOk = isfinite(reading.temperature) && isfinite(reading.humidity);
+
+  const bool sensorOk = isfinite(reading.temperature) &&
+                        isfinite(reading.humidity);
   const bool pulseHigh = pulseBpm > SEUIL_PULSE_BPM;
-  const bool temperatureHigh = sensorOk && reading.temperature >= SEUIL_TEMP_C;
+  const bool temperatureHigh = sensorOk &&
+                               reading.temperature >= SEUIL_TEMP_C;
   const bool alarm = pulseHigh || temperatureHigh;
 
   digitalWrite(LED_PULSE, pulseHigh ? HIGH : LOW);
   digitalWrite(LED_TEMP, temperatureHigh ? HIGH : LOW);
   digitalWrite(LED_NORMAL, (!alarm && sensorOk) ? HIGH : LOW);
-  if (alarm) tone(PIN_BUZZER, 2200);
-  else noTone(PIN_BUZZER);
+
+  if (alarm) {
+    tone(PIN_BUZZER, 2200);
+  } else if (!sensorOk) {
+    tone(PIN_BUZZER, 1100, 150);  // signal distinct de defaut capteur
+  } else {
+    noTone(PIN_BUZZER);
+  }
 
   Serial.printf("Pouls simule : %d bpm | Temperature : ", pulseBpm);
-  if (sensorOk) Serial.printf("%.2f C | Humidite : %.2f %%\n", reading.temperature, reading.humidity);
-  else Serial.println("indisponible (verifier le DHT22)");
-  if (pulseHigh) Serial.println("ALERTE : pouls superieur a 140 bpm");
-  if (temperatureHigh) Serial.println("ALERTE : temperature anormale");
+  if (sensorOk) {
+    Serial.printf("%.2f C | Humidite : %.2f %%\n",
+                  reading.temperature, reading.humidity);
+  } else {
+    Serial.println("indisponible (verifier le DHT22)");
+  }
 
-  publishTelemetry(pulseBpm, reading.temperature, reading.humidity, sensorOk, alarm);
+  if (pulseHigh) {
+    Serial.println("ALERTE : pouls superieur a 140 bpm");
+  }
+  if (temperatureHigh) {
+    Serial.println("ALERTE : temperature anormale");
+  }
+
+  if (telemetryQueue) {
+    const Telemetry sample{pulseBpm, reading.temperature,
+                           reading.humidity, sensorOk, alarm};
+    xQueueOverwrite(telemetryQueue, &sample);  // garder la mesure la plus recente
+  }
 }

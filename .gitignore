@@ -1,5 +1,25 @@
-# Wokwi build products / local editor state
+# État local de Wokwi et de l’éditeur
 wokwi-state.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Artefacts de compilation et fichiers temporaires
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.a
+*.elf
+*.hex
+*.bin
+*.log
+*.tmp
+.pio/
+
+# Cache Python
+__pycache__/
+*.pyc

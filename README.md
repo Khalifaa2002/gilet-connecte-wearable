@@ -1,80 +1,159 @@
-# Gilet connecté pour sportif de haut niveau
+# TRAIL-VEST — Gilet connecté ECG / IMU / RF pour ultra-trail
 
-Projet d’ingénierie Wearable Technology : conception système d’un gilet connecté (Smart Textile, Edge AI et télécommunications RF), avec deux démonstrations Wokwi complémentaires.
+**Khalifa Bnouni** · Enseignant Anis Kammoun · ESPRIM Monastir  
+5e année Génie Électronique Embarqué et Télécommunications · Wearable Technology · 2026-2027
 
-## Livrable principal
+**Profil A** — Endurance extrême, ultra-trail.  
+**Axe 1** — Antenne textile BLE, influence de la sueur et de la courbure.
 
-- Rapport d’ingénierie final retenu : [Rapport_Gilet_Connecte_Wearable.pdf](rapport/Rapport_Gilet_Connecte_Wearable.pdf), 12 pages.
-- Le rapport couvre les sept rubriques du cahier des charges : fiche/cahier des charges, architecture, instrumentation, Edge AI, télécoms/antenne, énergie et innovation personnelle.
-- Les valeurs de conception, calculées ou simulées sont signalées comme telles. Aucune validation physiologique ni mesure sur prototype textile réel n’est revendiquée.
+En ultra-trail, le sportif peut rester éloigné des secours et traverser des zones à couverture intermittente. TRAIL-VEST vise à suivre des indicateurs d’effort, à alerter le porteur même en l’absence de réseau et à transmettre les alertes lorsque la liaison est disponible.
 
-## Contenu du dossier
+[Rapport d’ingénierie final, 12 pages](rapport/Rapport_Gilet_Connecte_Wearable.pdf) · [Matrice de validation](VALIDATION.md) · [Dépôt GitHub du projet](https://github.com/Khalifaa2002/gilet-connecte-wearable)
 
-- simulation-partie1/ : code, schéma Wokwi, dépendances et guide de la maquette d’alertes locales.
-- simulation-partie2/ : code, schéma Wokwi et bibliothèques de la maquette de télémétrie MQTT.
-- captures/partie1/ : captures finales des essais d’alertes locales.
-- captures/partie2/ : captures finales des essais normal, pouls élevé, température élevée et réception MQTT; une capture combinée est conservée comme essai complémentaire.
-- rapport/ : le seul rapport PDF à remettre.
+## Architecture proposée
 
-## Partie 1 — alertes locales dans Wokwi
+| Fonction | Choix de conception |
+|---|---|
+| Calcul embarqué | nRF5340 pour l’acquisition, le traitement et la liaison BLE |
+| Instrumentation | MAX30001 pour l’ECG et la bioimpédance (BioZ), LSM6DSV16X pour les mouvements, TMP117 au contact de la peau |
+| Télécommunications | Antenne textile BLE et modem nRF9161 pour le repli cellulaire |
+| Alimentation | Batterie Li-Po de 150 mAh et circuit de gestion d’alimentation nPM1300 |
+| Edge AI | Synchronisation, prétraitement et fenêtrage des signaux, extraction de caractéristiques et inférence locale. Le rapport étudie des modèles légers CNN/SVM et une quantification INT8. |
 
-### Maquette et logique
+Cette architecture reste au stade de la conception. Les deux maquettes Wokwi utilisent un ESP32 et des entrées synthétiques pour démontrer les alertes locales et la télémétrie MQTT. La réalisation du prototype physique ainsi que l’entraînement et le déploiement du modèle Edge AI restent à faire.
 
-La maquette utilise un ESP32, deux potentiomètres (élongation/respiration simulée sur GPIO34 et température simulée sur GPIO35), les boutons Choc, ECG et Annuler, trois LEDs avec résistances et un buzzer. Aucun DHT22 n’est utilisé dans cette partie.
+## Résultats principaux
 
-- Choc : le bouton simule l’impact; après le délai de 30 s sans annulation, le programme simule l’envoi BLE/SOS. La maquette ne possède pas d’IMU et ne détecte donc pas réellement une immobilité.
-- ECG : le bouton simule une anomalie; l’alerte locale est confirmée après environ 6 s. Aucun signal ECG réel n’est acquis.
-- Thermique : pré-alerte jaune selon la pente simulée; alerte rouge et buzzer après 120 s continuellement à au moins 39 °C. Une baisse sous 39 °C avant confirmation remet le délai à zéro. Après confirmation, l’alerte reste mémorisée jusqu’à Annuler.
+| Indicateur | Résultat | Nature |
+|---|---:|---|
+| Autonomie cible | 48 h | Exigence |
+| Autonomie S4, repli dégradé | 87,23 h | Estimation analytique |
+| Capacité minimale | 82,54 mAh | Calcul sous les hypothèses S4 |
+| Batterie retenue | 150 mAh | Choix de conception |
+| Masse du pod | 26,4 g | Estimation |
+| Latence Edge AI, surcoûts inclus | ≈ 45 ms | Estimation |
+| Test C++ Partie 1 | PASS | Test logiciel sur PC |
 
-### Résultats documentés
+## Organisation du dépôt
 
-Les essais rapportés par l’auteur montrent l’état normal, les alertes chute et ECG simulées, l’alerte thermique confirmée après environ deux minutes, puis le retour à l’état normal après Annuler. Les captures correspondantes sont dans captures/partie1. Ces scénarios vérifient la logique du programme dans Wokwi, pas les capteurs ou les performances d’un vêtement réel.
+```text
+gilet-connecte-wearable/
+├── .gitignore
+├── README.md
+├── VALIDATION.md
+├── calculs/
+│   ├── autonomie.csv
+│   └── bilan_energetique.py
+├── captures/
+│   ├── historiques/
+│   │   ├── alerte-combinee-version-initiale.png
+│   │   ├── pouls-eleve-167-bpm-version-initiale.png
+│   │   ├── reception-mqtt-sensor-ok-version-initiale.png
+│   │   └── temperature-40-10-c-version-initiale.png
+│   ├── partie1/
+│   │   ├── alerte-chute-confirmee.png
+│   │   ├── alerte-ecg.png
+│   │   ├── alerte-thermique-apres-annulation.png
+│   │   ├── alerte-thermique-confirmee.png
+│   │   └── etat-normal.png
+│   └── partie2/
+│       ├── etat-normal-mqtt.png
+│       ├── perte-wifi-et-reprise-apres-redemarrage.txt
+│       ├── pouls-eleve-seul-mqtt.png
+│       ├── reprise-wifi-mqtt-apres-redemarrage.png
+│       └── temperature-elevee-seule-mqtt.png
+├── rapport/
+│   └── Rapport_Gilet_Connecte_Wearable.pdf
+├── simulation-partie1/
+│   ├── diagram.json
+│   ├── libraries.txt
+│   ├── README.md
+│   └── sketch.ino
+├── simulation-partie2/
+│   ├── diagram.json
+│   ├── libraries.txt
+│   ├── README.md
+│   └── sketch.ino
+└── tests/
+    └── test_partie1.cpp
+```
 
-## Partie 2 — télémétrie et MQTT dans Wokwi
+Les captures finales sont réparties par maquette. Le dossier [captures/historiques](captures/historiques) conserve les quatre images de la version initiale. Les essais de la version finale et leurs preuves figurent dans la [matrice de validation](VALIDATION.md).
 
-### Maquette et configuration
+## Simulations Wokwi
 
-La maquette utilise un ESP32, un potentiomètre sur GPIO34 pour simuler un pouls de 40 à 180 bpm, un DHT22 sur GPIO15 pour simuler température et humidité, des LEDs et un buzzer. Le code lit les valeurs toutes les deux secondes et publie en MQTT.
-
-- Seuils de démonstration : pouls supérieur à 140 bpm; température égale ou supérieure à 39 °C.
-- États visibles : LED verte en état normal, jaune pour pouls élevé, rouge pour température élevée; buzzer si une alarme est active.
-- Bibliothèques : DHT sensor library for ESPx et PubSubClient (voir simulation-partie2/libraries.txt).
-- Wi-Fi de simulation : Wokwi-GUEST. Broker public : broker.hivemq.com, port 1883. Topic : wearable/esprit/khalifa-demo-742/telemetry.
-- Le JSON contient pulse, temperature, humidity, alarm et sensor_ok. sensor_ok:true signifie uniquement que le DHT22 simulé a fourni des valeurs numériques exploitables.
-
-### Résultats documentés
-
-| Essai | Valeurs visibles | Résultat observé dans les captures |
+| Maquette | Rôle | Mode d’emploi et fichiers |
 |---|---|---|
-| État normal | 80 bpm; 31,4 °C | alarm:false; sensor_ok:true; LED verte |
-| Pouls élevé seul | 167 bpm; 32 °C | alarm:true; sensor_ok:true; alerte pouls |
-| Température élevée seule | 80 bpm; 40,1 °C | alarm:true; sensor_ok:true; alerte thermique |
-| Réception MQTT | topic wearable/esprit/khalifa-demo-742/telemetry | JSON reçu avec les cinq champs |
-| Essai complémentaire combiné | pouls et température dépassent leurs seuils | alarm:true; deux conditions anormales |
+| Partie 1 | Pré-alertes, délais de confirmation et annulation | [Guide](simulation-partie1/README.md) · [Sketch](simulation-partie1/sketch.ino) · [Schéma](simulation-partie1/diagram.json) · [Bibliothèques](simulation-partie1/libraries.txt) |
+| Partie 2 | Alertes locales, Wi-Fi et publication MQTT | [Guide](simulation-partie2/README.md) · [Sketch](simulation-partie2/sketch.ino) · [Schéma](simulation-partie2/diagram.json) · [Bibliothèques](simulation-partie2/libraries.txt) |
 
-Les captures sont classées dans captures/partie2. Les boutons Choc, ECG et Annuler qui apparaissent dans le diagramme de cette maquette ne sont pas utilisés par le code MQTT; leur logique est démontrée en Partie 1.
+Dans [Wokwi](https://wokwi.com/), créer un projet ESP32 Arduino distinct pour chaque partie. Copier le sketch et le diagramme de la ligne correspondante dans les onglets `sketch.ino` et `diagram.json`. La Partie 1 utilise les bibliothèques intégrées. Pour la Partie 2, ajouter les deux bibliothèques indiquées dans `libraries.txt` via **Library Manager** et vérifier le fichier généré. Cliquer sur **Start simulation** et ouvrir le moniteur série. [Documentation Wokwi sur les bibliothèques](https://docs.wokwi.com/guides/libraries)
 
-## Étapes réalisées
+### Liens de partage Wokwi
 
-1. Définition de l’architecture et des seuils de démonstration, en séparant les deux objectifs de simulation.
-2. Construction de la maquette Partie 1 dans Wokwi, raccordement des potentiomètres, boutons, LEDs et buzzer, puis observation des scénarios normal, chute/ECG simulés et thermique avec annulation.
-3. Construction de la maquette Partie 2, raccordement du potentiomètre de pouls au GPIO34 et du DHT22 au GPIO15, ajout des bibliothèques et intégration des alertes locales.
-4. Ajout de la connexion Wi-Fi Wokwi et de la publication MQTT; vérification visuelle de la réception sur le client Web HiveMQ avec le topic prévu et le champ sensor_ok.
-5. Classement des captures finales par partie et intégration des résultats principaux au rapport final.
-6. Préparation du dossier local avec le rapport retenu, les deux maquettes, leurs dépendances, les guides et les captures sélectionnées.
+- [Partie 1 — Alertes locales et temporisations](https://wokwi.com/projects/480505323576424449)
+- [Partie 2 — Acquisition locale et télémétrie MQTT](https://wokwi.com/projects/480500763758717953)
 
-Les résultats de simulation sont des démonstrations rapportées et capturées dans Wokwi/HiveMQ; ce README ne prétend pas qu’une nouvelle simulation a été exécutée pendant la mise en forme du dossier.
+## Reproduire les résultats sur PC
 
-## Limites et interprétation
+Exécuter les commandes PowerShell depuis la racine du projet. Les vérifications utilisent Python et le compilateur MSVC x64 déjà installés.
 
-- Les entrées sont synthétiques : le potentiomètre ne mesure pas un rythme cardiaque; le DHT22 Wokwi ne mesure pas une température corporelle.
-- Le CNN/SVM décrit dans le rapport est une architecture cible; aucun modèle n’a été entraîné ni exécuté dans ces maquettes.
-- L’indice d’asymétrie de foulée est exploratoire, non validé et non simulé.
-- L’antenne, l’autonomie, les mesures ECG et les performances Edge AI restent des estimations de conception à valider sur matériel/banc approprié.
-- MQTT utilise un broker public sans chiffrement dans cette démonstration. Ne publier que des données synthétiques, jamais des données de santé personnelles.
+### Bilan énergétique
 
-## Dépôt GitHub et remise
+Le [script Python](calculs/bilan_energetique.py) régénère `autonomie.csv` à côté de lui. Exécuter une copie temporaire permet de consulter le résultat et de le comparer au [CSV de référence](calculs/autonomie.csv).
 
-Dépôt communiqué pour le projet : [github.com/Khalifaa2002/gilet-connecte-wearable](https://github.com/Khalifaa2002/gilet-connecte-wearable).
+```powershell
+$projet = (Get-Location).ProviderPath
+$calcul = Join-Path ([IO.Path]::GetTempPath()) ("trail-energie-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $calcul -ErrorAction Stop | Out-Null
+$script = Join-Path $calcul 'bilan_energetique.py'
+$csv = Join-Path $calcul 'autonomie.csv'
+try {
+    Copy-Item -LiteralPath (Join-Path $projet 'calculs\bilan_energetique.py') -Destination $script -ErrorAction Stop
+    python -B $script
+    if ($LASTEXITCODE -ne 0) { throw 'Le calcul Python a échoué.' }
+    Import-Csv -LiteralPath $csv | Format-Table scenario, Ibat_mA, capacite_utilisable_mAh, autonomie_h
+    $reference = Join-Path $projet 'calculs\autonomie.csv'
+    if ((Get-FileHash -LiteralPath $csv).Hash -ne (Get-FileHash -LiteralPath $reference).Hash) {
+        throw 'Le CSV généré diffère du CSV de référence.'
+    }
+    'CSV SHA-256 identique.'
+} finally {
+    foreach ($fichier in $script, $csv) {
+        if (Test-Path -LiteralPath $fichier) { Remove-Item -LiteralPath $fichier }
+    }
+    if (-not (Get-ChildItem -LiteralPath $calcul -Force)) { Remove-Item -LiteralPath $calcul }
+}
+```
 
-Avant la remise, vérifier que la branche par défaut du dépôt GitHub contient le rapport final, les deux dossiers de simulation, les captures finales et ce README. Pour un dépôt privé, donner accès au professeur.
+### Test C++ de la Partie 1
+
+Le [test hôte](tests/test_partie1.cpp) inclut le sketch définitif et simule les fonctions Arduino. Initialiser MSVC x64 avec `vcvars64.bat`. Adapter le chemin à l’installation de Visual Studio si nécessaire.
+
+```powershell
+$projet = (Get-Location).ProviderPath
+$vcvars = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat'
+if (-not (Test-Path -LiteralPath $vcvars -PathType Leaf)) { throw 'Adapter le chemin de vcvars64.bat.' }
+$test = Join-Path $projet 'tests\test_partie1.cpp'
+$travail = Join-Path ([IO.Path]::GetTempPath()) ("trail-test-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $travail -ErrorAction Stop | Out-Null
+Push-Location -LiteralPath $travail
+try {
+    $commande = 'call "{0}" && cl.exe /nologo /std:c++17 /EHsc /utf-8 /Fotest_partie1.obj /Fetest_partie1.exe "{1}"' -f $vcvars, $test
+    cmd.exe /d /s /c $commande
+    if ($LASTEXITCODE -ne 0) { throw 'La compilation MSVC a échoué.' }
+    .\test_partie1.exe
+    if ($LASTEXITCODE -ne 0) { throw 'Le test C++ a échoué.' }
+} finally {
+    Pop-Location
+    foreach ($nom in 'test_partie1.obj', 'test_partie1.exe') {
+        $fichier = Join-Path $travail $nom
+        if (Test-Path -LiteralPath $fichier) { Remove-Item -LiteralPath $fichier }
+    }
+    if (-not (Get-ChildItem -LiteralPath $travail -Force)) { Remove-Item -LiteralPath $travail }
+}
+```
+
+## Limites et perspectives
+
+Les scénarios Wokwi vérifient les décisions du logiciel à partir de données synthétiques. Sur un prototype porté, il reste à caractériser l’acquisition des signaux, la consommation réelle, l’antenne sous sueur et courbure, le DAS, l’étanchéité et la lavabilité. Il reste aussi à entraîner et quantifier le modèle Edge AI, puis à mesurer sa latence embarquée. L’indice d’asymétrie de foulée reste une piste exploratoire. Les résultats Monte Carlo historiques sont à reproduire à partir des sources de calcul. Les limites de validation des deux maquettes sont détaillées dans la [matrice de validation](VALIDATION.md).
