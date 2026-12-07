@@ -1,0 +1,1706 @@
+{
+  "seed": 742,
+  "sample_rate": 256,
+  "window_samples": 1024,
+  "stride": 512,
+  "label_names": [
+    "normal",
+    "fibrillation_auriculaire",
+    "ectopie",
+    "signal_inexploitable"
+  ],
+  "fir": [
+    0.0007723589078523219,
+    0.0019481678027659655,
+    0.0017495278734713793,
+    -0.0011975811794400215,
+    -0.0058926772326231,
+    -0.006933517288416624,
+    0.001245403429493308,
+    0.015491736121475697,
+    0.021027205511927605,
+    0.0031369186472147703,
+    -0.033131491392850876,
+    -0.05546136572957039,
+    -0.023407023400068283,
+    0.07589894533157349,
+    0.20617066323757172,
+    0.2985827326774597,
+    0.2985827326774597,
+    0.20617066323757172,
+    0.07589894533157349,
+    -0.023407023400068283,
+    -0.05546136572957039,
+    -0.033131491392850876,
+    0.0031369186472147703,
+    0.021027205511927605,
+    0.015491736121475697,
+    0.001245403429493308,
+    -0.006933517288416624,
+    -0.0058926772326231,
+    -0.0011975811794400215,
+    0.0017495278734713793,
+    0.0019481678027659655,
+    0.0007723589078523219
+  ],
+  "notch_b": [
+    0.9799541234970093,
+    -0.6602731943130493,
+    0.9799541234970093
+  ],
+  "notch_a": [
+    1.0,
+    -0.6602731943130493,
+    0.9599082469940186
+  ],
+  "separation": {
+    "groups_disjoint": true,
+    "files_unique": 42,
+    "raw_hashes_unique": 42,
+    "sparse_signatures_checked": 28462,
+    "prepared_hashes": 18744,
+    "noise_intervals_disjoint": true,
+    "cross_database_patient_identity": "not provided"
+  },
+  "size_prepared_bytes": 73416464,
+  "folds": {
+    "train": {
+      "records": [
+        {
+          "db": "mitdb",
+          "record": "100",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V5"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "V"
+          ],
+          "exclusions": {},
+          "clean_eligible": {
+            "0": 832,
+            "1": 0,
+            "2": 67
+          },
+          "raw_signal_sha256": "3feae7ced04da540a09edc7e3f204cf5a48ac1bfad97859788473642436009d4"
+        },
+        {
+          "db": "mitdb",
+          "record": "101",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "Q",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 10,
+            "autre_rythme_ou_battement": 2
+          },
+          "clean_eligible": {
+            "0": 881,
+            "1": 0,
+            "2": 6
+          },
+          "raw_signal_sha256": "df1ed601645af70af81f2233f945d3454e7a7c49930947782f7b2d61a06cd3db"
+        },
+        {
+          "db": "mitdb",
+          "record": "106",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 57,
+            "rythme_inconnu_ou_transition": 72
+          },
+          "clean_eligible": {
+            "0": 412,
+            "1": 0,
+            "2": 358
+          },
+          "raw_signal_sha256": "ff2beb5e530ab0210441ff40592aef6d3d982a8fb7bc4e4ebb0ffc595a0589d8"
+        },
+        {
+          "db": "mitdb",
+          "record": "109",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "F",
+            "L",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 821,
+            "battements_mixtes": 74,
+            "qualite_annotee": 4
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "622622b67df015e06ee4b20d558d96d6be5084d53ad44d272bc03ad533756a17"
+        },
+        {
+          "db": "mitdb",
+          "record": "114",
+          "fs": 360,
+          "channels": [
+            "V5",
+            "MLII"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N",
+            "(SVTA"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "J",
+            "N",
+            "V",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 8,
+            "qualite_annotee": 16,
+            "rythme_inconnu_ou_transition": 4
+          },
+          "clean_eligible": {
+            "0": 783,
+            "1": 0,
+            "2": 88
+          },
+          "raw_signal_sha256": "f6c9fd82b5d15e115d5a5238933eca08f7a5cef2343ce16a132e4ea58d188638"
+        },
+        {
+          "db": "mitdb",
+          "record": "116",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 14
+          },
+          "clean_eligible": {
+            "0": 681,
+            "1": 0,
+            "2": 204
+          },
+          "raw_signal_sha256": "f1391f2b0ea6c36d3548dba804bd381f087a6eb3e8c5644c77c05e9ddd3defbd"
+        },
+        {
+          "db": "mitdb",
+          "record": "118",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "R",
+            "V",
+            "x",
+            "~"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 683,
+            "battements_mixtes": 195,
+            "qualite_annotee": 21
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "0fe558f3d78856d9a75eac613309e89994a29a2b033e29ab73366a4c726fcf1f"
+        },
+        {
+          "db": "mitdb",
+          "record": "119",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(T"
+          ],
+          "beat_labels": [
+            "+",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 196,
+            "qualite_annotee": 8
+          },
+          "clean_eligible": {
+            "0": 267,
+            "1": 0,
+            "2": 428
+          },
+          "raw_signal_sha256": "b11ac76c996e4a19743f7ca468be9b2b74c502dca4ff488366c7b761ae03acc7"
+        },
+        {
+          "db": "mitdb",
+          "record": "200",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 236,
+            "qualite_annotee": 78
+          },
+          "clean_eligible": {
+            "0": 146,
+            "1": 0,
+            "2": 439
+          },
+          "raw_signal_sha256": "74a9284c3b151c7ca633fa3d8e957ab35d8b067c4417e4fc1acd2eb6f1692a9f"
+        },
+        {
+          "db": "mitdb",
+          "record": "201",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(N",
+            "(NOD",
+            "(SVTA",
+            "(T"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "J",
+            "N",
+            "V",
+            "a",
+            "j",
+            "x",
+            "~"
+          ],
+          "exclusions": {
+            "FA_et_ectopie": 17,
+            "rythme_inconnu_ou_transition": 65,
+            "autre_rythme_ou_battement": 8,
+            "qualite_annotee": 5,
+            "battements_mixtes": 6
+          },
+          "clean_eligible": {
+            "0": 102,
+            "1": 280,
+            "2": 416
+          },
+          "raw_signal_sha256": "571df6c3e089f94d1a800acbf51b13728a5402d24ca0cc8d47a8af41f2b7089d"
+        },
+        {
+          "db": "mitdb",
+          "record": "202",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "a",
+            "|"
+          ],
+          "exclusions": {
+            "qualite_annotee": 4,
+            "rythme_inconnu_ou_transition": 14,
+            "FA_et_ectopie": 8,
+            "battements_mixtes": 2,
+            "autre_rythme_ou_battement": 22
+          },
+          "clean_eligible": {
+            "0": 494,
+            "1": 275,
+            "2": 80
+          },
+          "raw_signal_sha256": "1be10abe6adb4696f4055fbfb08ced7944bfdeb1169cc21a5db70a8783358b47"
+        },
+        {
+          "db": "mitdb",
+          "record": "205",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 17,
+            "autre_rythme_ou_battement": 20,
+            "qualite_annotee": 4
+          },
+          "clean_eligible": {
+            "0": 814,
+            "1": 0,
+            "2": 44
+          },
+          "raw_signal_sha256": "d946dca62dfdc2e0c77fd61ca0c1b9dc5877158bc50633e5ebe0d57c4c1eacc2"
+        },
+        {
+          "db": "mitdb",
+          "record": "208",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N",
+            "(T"
+          ],
+          "beat_labels": [
+            "+",
+            "F",
+            "N",
+            "Q",
+            "S",
+            "V",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "battements_mixtes": 402,
+            "qualite_annotee": 53,
+            "autre_rythme_ou_battement": 32,
+            "rythme_inconnu_ou_transition": 98
+          },
+          "clean_eligible": {
+            "0": 15,
+            "1": 0,
+            "2": 299
+          },
+          "raw_signal_sha256": "e033fddcba076b7a658dfa63782fc5438bc0c9212955725854073d2c36fc66d6"
+        },
+        {
+          "db": "mitdb",
+          "record": "221",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(B",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "FA_et_ectopie": 566,
+            "rythme_inconnu_ou_transition": 38,
+            "qualite_annotee": 19
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 269,
+            "2": 7
+          },
+          "raw_signal_sha256": "2fd61e03ace043f13ca435ec63c99711e299615d154412201d32b8681726fa65"
+        },
+        {
+          "db": "mitdb",
+          "record": "223",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "a",
+            "e",
+            "~"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 46,
+            "autre_rythme_ou_battement": 15,
+            "qualite_annotee": 20,
+            "battements_mixtes": 30
+          },
+          "clean_eligible": {
+            "0": 468,
+            "1": 0,
+            "2": 320
+          },
+          "raw_signal_sha256": "a829ad076894842e13d4c5051550e8b93e58aee3074747a31c35c3c986d07b4b"
+        },
+        {
+          "db": "mitdb",
+          "record": "233",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "|"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 117,
+            "battements_mixtes": 14,
+            "autre_rythme_ou_battement": 3,
+            "qualite_annotee": 4
+          },
+          "clean_eligible": {
+            "0": 42,
+            "1": 0,
+            "2": 719
+          },
+          "raw_signal_sha256": "60f7e25fd2ec8c76ae062986a33260ebbfcfbfec89889ff6bcc65b412ba33e28"
+        },
+        {
+          "db": "afdb",
+          "record": "04015",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 18274,
+            "rythme_inconnu_ou_transition": 27
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 107,
+            "2": 0
+          },
+          "raw_signal_sha256": "4990ede0fa05f34a9a4fca10c7f7e52aaf48ba0e8ae3bbaec6fd4aefbe488483"
+        },
+        {
+          "db": "afdb",
+          "record": "04043",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 14270,
+            "segment_plat_exclu": 6,
+            "rythme_inconnu_ou_transition": 330
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 3802,
+            "2": 0
+          },
+          "raw_signal_sha256": "b7cad0eab54f38c89c0b3bee1414df4649553e7783ca1914abdf3f0b8664f473"
+        },
+        {
+          "db": "afdb",
+          "record": "04126",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 17706,
+            "rythme_inconnu_ou_transition": 28
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 674,
+            "2": 0
+          },
+          "raw_signal_sha256": "4f7db3b1f8625c3aecb4a9f459a20b7365fad61ad5a4bb0d772de70db7850a47"
+        },
+        {
+          "db": "afdb",
+          "record": "04746",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 8622,
+            "rythme_inconnu_ou_transition": 20
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 9766,
+            "2": 0
+          },
+          "raw_signal_sha256": "6e81d1aae4bc5fab7b70c26623683325146f5434a38b0a005d37e9c583e0f005"
+        }
+      ],
+      "patient_groups": [
+        "afdb:04015",
+        "afdb:04043",
+        "afdb:04126",
+        "afdb:04746",
+        "mitdb:100",
+        "mitdb:101",
+        "mitdb:106",
+        "mitdb:109",
+        "mitdb:114",
+        "mitdb:116",
+        "mitdb:118",
+        "mitdb:119",
+        "mitdb:200",
+        "mitdb:201_202",
+        "mitdb:205",
+        "mitdb:208",
+        "mitdb:221",
+        "mitdb:223",
+        "mitdb:233"
+      ],
+      "counts": {
+        "1": 2191,
+        "0": 3632,
+        "2": 3093,
+        "3": 211
+      },
+      "kind_counts": {
+        "0": {
+          "original": 3452,
+          "NST_ma": 58,
+          "NST_bw": 59,
+          "NST_em": 63
+        },
+        "1": {
+          "original": 2011,
+          "NST_ma": 58,
+          "NST_bw": 58,
+          "NST_em": 64
+        },
+        "2": {
+          "original": 2913,
+          "NST_em": 54,
+          "NST_bw": 61,
+          "NST_ma": 65
+        },
+        "3": {
+          "NST_em": 211
+        }
+      },
+      "noise_bounds": {
+        "bw": [
+          1024,
+          114531
+        ],
+        "ma": [
+          1024,
+          114531
+        ],
+        "em": [
+          1024,
+          114531
+        ]
+      }
+    },
+    "val": {
+      "records": [
+        {
+          "db": "mitdb",
+          "record": "103",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V2"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 12
+          },
+          "clean_eligible": {
+            "0": 883,
+            "1": 0,
+            "2": 4
+          },
+          "raw_signal_sha256": "2a9aa2e1d10178060549d75d6ab983b6fac578ba326c2875df026cece30da5dc"
+        },
+        {
+          "db": "mitdb",
+          "record": "107",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(P"
+          ],
+          "beat_labels": [
+            "+",
+            "/",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 896,
+            "qualite_annotee": 3
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "727d6f15cdc8946c65e11674786336c4dfb807d89e474ea629778917a0c13ed0"
+        },
+        {
+          "db": "mitdb",
+          "record": "203",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "F",
+            "N",
+            "Q",
+            "V",
+            "a",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "FA_et_ectopie": 323,
+            "qualite_annotee": 116,
+            "rythme_inconnu_ou_transition": 50,
+            "autre_rythme_ou_battement": 119
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 291,
+            "2": 0
+          },
+          "raw_signal_sha256": "f47229505e72f742dff41ed393c8036535f82cc8cf83b8d047628a1766925382"
+        },
+        {
+          "db": "mitdb",
+          "record": "207",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(IVR",
+            "(N",
+            "(SVTA",
+            "(VFL",
+            "(VT"
+          ],
+          "beat_labels": [
+            "!",
+            "+",
+            "A",
+            "E",
+            "L",
+            "R",
+            "V",
+            "[",
+            "]",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "battements_mixtes": 83,
+            "rythme_inconnu_ou_transition": 36,
+            "autre_rythme_ou_battement": 727,
+            "qualite_annotee": 30
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 23
+          },
+          "raw_signal_sha256": "90e6bd65632611146ffcfb7f05afe0080583ab6bfd3cc287228ed1aec6fa2f7b"
+        },
+        {
+          "db": "mitdb",
+          "record": "228",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N"
+          ],
+          "beat_labels": [
+            "\"",
+            "+",
+            "A",
+            "N",
+            "V",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 67,
+            "rythme_inconnu_ou_transition": 74
+          },
+          "clean_eligible": {
+            "0": 375,
+            "1": 0,
+            "2": 383
+          },
+          "raw_signal_sha256": "9eb3245a134b763ac21d9e900f7d0ec6db87d6bf749eb2aa0c3dbc109c85b646"
+        },
+        {
+          "db": "afdb",
+          "record": "05121",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(J",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 6762,
+            "rythme_inconnu_ou_transition": 79
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 11567,
+            "2": 0
+          },
+          "raw_signal_sha256": "0e9329f24a857ae8c44b60355e3ccaade10c56acdcabb9305bf605458914c7ed"
+        },
+        {
+          "db": "afdb",
+          "record": "06426",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(J",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 104,
+            "AFDB_hors_FA": 797
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 17507,
+            "2": 0
+          },
+          "raw_signal_sha256": "32227d9cdef6e7280643e66ee347307baa5b7367756acd9a95cc38a42b3f9ff7"
+        }
+      ],
+      "patient_groups": [
+        "afdb:05121",
+        "afdb:06426",
+        "mitdb:103",
+        "mitdb:107",
+        "mitdb:203",
+        "mitdb:207",
+        "mitdb:228"
+      ],
+      "counts": {
+        "0": 900,
+        "1": 1191,
+        "3": 295,
+        "2": 567
+      },
+      "kind_counts": {
+        "0": {
+          "original": 720,
+          "NST_bw": 58,
+          "NST_em": 62,
+          "NST_ma": 60
+        },
+        "1": {
+          "original": 1011,
+          "NST_ma": 64,
+          "NST_em": 53,
+          "NST_bw": 63
+        },
+        "2": {
+          "NST_ma": 57,
+          "NST_em": 60,
+          "original": 387,
+          "NST_bw": 63
+        },
+        "3": {
+          "NST_em": 295
+        }
+      },
+      "noise_bounds": {
+        "bw": [
+          116579,
+          230086
+        ],
+        "ma": [
+          116579,
+          230086
+        ],
+        "em": [
+          116579,
+          230086
+        ]
+      }
+    },
+    "test": {
+      "records": [
+        {
+          "db": "mitdb",
+          "record": "117",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V2"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 4
+          },
+          "clean_eligible": {
+            "0": 895,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "7148cdaa60fe0ef941822b0f622f362a482949fe837e4977c6b8b8e799ca7d3b"
+        },
+        {
+          "db": "mitdb",
+          "record": "121",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 20
+          },
+          "clean_eligible": {
+            "0": 876,
+            "1": 0,
+            "2": 3
+          },
+          "raw_signal_sha256": "d2efa1e0d012526ee54e893fc113336bf2c2609fd5cfd9fefba8819adb6acab3"
+        },
+        {
+          "db": "mitdb",
+          "record": "210",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(B",
+            "(T",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "E",
+            "F",
+            "N",
+            "V",
+            "a",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "FA_et_ectopie": 248,
+            "qualite_annotee": 24,
+            "rythme_inconnu_ou_transition": 28
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 595,
+            "2": 4
+          },
+          "raw_signal_sha256": "d372a241c230903eddbf609fc3d2d1e04342960e04e0ae246f7ab2dff63e9cd2"
+        },
+        {
+          "db": "mitdb",
+          "record": "219",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(B",
+            "(N",
+            "(T"
+          ],
+          "beat_labels": [
+            "\"",
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "x"
+          ],
+          "exclusions": {
+            "FA_et_ectopie": 87,
+            "rythme_inconnu_ou_transition": 39
+          },
+          "clean_eligible": {
+            "0": 142,
+            "1": 605,
+            "2": 26
+          },
+          "raw_signal_sha256": "46c616540a60192505e912d4318c918eead837233054072a9e20caf2fe07f544"
+        },
+        {
+          "db": "mitdb",
+          "record": "234",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N",
+            "(SVTA"
+          ],
+          "beat_labels": [
+            "+",
+            "J",
+            "N",
+            "V",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 11,
+            "rythme_inconnu_ou_transition": 4
+          },
+          "clean_eligible": {
+            "0": 867,
+            "1": 0,
+            "2": 17
+          },
+          "raw_signal_sha256": "724fc2a0c7e4b55938269e1e5f757f40f4b874a2e663135c83758f1f69930895"
+        },
+        {
+          "db": "afdb",
+          "record": "06995",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "rythme_inconnu_ou_transition": 20,
+            "AFDB_hors_FA": 9723
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 8665,
+            "2": 0
+          },
+          "raw_signal_sha256": "993bbea44b7b2cecc17638db18b45a8e227ecdb699048ad5d00ec9f819c1913c"
+        },
+        {
+          "db": "afdb",
+          "record": "07162",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {},
+          "clean_eligible": {
+            "0": 0,
+            "1": 18408,
+            "2": 0
+          },
+          "raw_signal_sha256": "7be2d7da39c613aa281305f9d4e20a60a04964684acd36c802fda52d66c5a7d3"
+        }
+      ],
+      "patient_groups": [
+        "afdb:06995",
+        "afdb:07162",
+        "mitdb:117",
+        "mitdb:121",
+        "mitdb:210",
+        "mitdb:219",
+        "mitdb:234"
+      ],
+      "counts": {
+        "2": 230,
+        "0": 1402,
+        "3": 315,
+        "1": 1620
+      },
+      "kind_counts": {
+        "0": {
+          "original": 1222,
+          "NST_ma": 58,
+          "NST_bw": 62,
+          "NST_em": 60
+        },
+        "1": {
+          "original": 1440,
+          "NST_bw": 59,
+          "NST_em": 65,
+          "NST_ma": 56
+        },
+        "2": {
+          "original": 50,
+          "NST_ma": 63,
+          "NST_em": 61,
+          "NST_bw": 56
+        },
+        "3": {
+          "NST_em": 315
+        }
+      },
+      "noise_bounds": {
+        "bw": [
+          232134,
+          345641
+        ],
+        "ma": [
+          232134,
+          345641
+        ],
+        "em": [
+          232134,
+          345641
+        ]
+      }
+    },
+    "demo": {
+      "records": [
+        {
+          "db": "mitdb",
+          "record": "112",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "N",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 19
+          },
+          "clean_eligible": {
+            "0": 876,
+            "1": 0,
+            "2": 4
+          },
+          "raw_signal_sha256": "0b3053b5f7d7791af0dd82f8d7a14adc3ecde123098f90688fc4ed9f6d5d358f"
+        },
+        {
+          "db": "mitdb",
+          "record": "123",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V5"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "N",
+            "V"
+          ],
+          "exclusions": {},
+          "clean_eligible": {
+            "0": 893,
+            "1": 0,
+            "2": 6
+          },
+          "raw_signal_sha256": "09ce9e9383ef26f544d05a9912eac5b8dcc40aedbbdc2b4fe8f7a4058d89bbc5"
+        },
+        {
+          "db": "mitdb",
+          "record": "213",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(B",
+            "(N",
+            "(VT"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "F",
+            "N",
+            "V",
+            "a"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 163,
+            "battements_mixtes": 173,
+            "rythme_inconnu_ou_transition": 73
+          },
+          "clean_eligible": {
+            "0": 388,
+            "1": 0,
+            "2": 102
+          },
+          "raw_signal_sha256": "5983fc3d6f8aa75604e32d18dab2c281574d76e3126979dd123a8facf5765115"
+        },
+        {
+          "db": "mitdb",
+          "record": "231",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(BII",
+            "(N"
+          ],
+          "beat_labels": [
+            "\"",
+            "+",
+            "A",
+            "N",
+            "R",
+            "V",
+            "x"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 879,
+            "rythme_inconnu_ou_transition": 20
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "f556aa14a527a633292ad3a0d8a447e4fc345ecbc4714ef287c588cfb5d5056b"
+        },
+        {
+          "db": "mitdb",
+          "record": "232",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(SBR"
+          ],
+          "beat_labels": [
+            "+",
+            "A",
+            "R",
+            "j",
+            "~"
+          ],
+          "exclusions": {
+            "autre_rythme_ou_battement": 837,
+            "qualite_annotee": 62
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "raw_signal_sha256": "e35b7745cd2d5460b8859c2ec85562c0833a418b7f241741fd6a204d7ed95063"
+        },
+        {
+          "db": "mitdb",
+          "record": "105",
+          "fs": 360,
+          "channels": [
+            "MLII",
+            "V1"
+          ],
+          "selected_channel": "MLII",
+          "samples": 650000,
+          "annotation": "atr",
+          "rhythms": [
+            "(N"
+          ],
+          "beat_labels": [
+            "+",
+            "N",
+            "Q",
+            "V",
+            "|",
+            "~"
+          ],
+          "exclusions": {
+            "qualite_annotee": 186,
+            "autre_rythme_ou_battement": 8
+          },
+          "clean_eligible": {
+            "0": 639,
+            "1": 0,
+            "2": 66
+          },
+          "raw_signal_sha256": "e95d40bca05d90bb5164be579f2aea7f069bde8586c4f253349c4761108e79cd"
+        },
+        {
+          "db": "afdb",
+          "record": "07859",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {},
+          "clean_eligible": {
+            "0": 0,
+            "1": 18408,
+            "2": 0
+          },
+          "raw_signal_sha256": "aeaa05e76c0e5c7677b7e78f4cb920e7d42851a46a404bc370951ce94bdbf480"
+        },
+        {
+          "db": "afdb",
+          "record": "07910",
+          "fs": 250,
+          "channels": [
+            "ECG1",
+            "ECG2"
+          ],
+          "selected_channel": "ECG1",
+          "samples": 9205760,
+          "annotation": "atr",
+          "rhythms": [
+            "(AFIB",
+            "(AFL",
+            "(N"
+          ],
+          "beat_labels": [
+            "+"
+          ],
+          "exclusions": {
+            "AFDB_hors_FA": 15466,
+            "rythme_inconnu_ou_transition": 18
+          },
+          "clean_eligible": {
+            "0": 0,
+            "1": 2924,
+            "2": 0
+          },
+          "raw_signal_sha256": "8c9e3cfb202ef2151bf7adccc1f82956f119239f9a13bada6b1344dab0ebcaf8"
+        }
+      ],
+      "patient_groups": [
+        "afdb:07859",
+        "afdb:07910",
+        "mitdb:105",
+        "mitdb:112",
+        "mitdb:123",
+        "mitdb:213",
+        "mitdb:231",
+        "mitdb:232"
+      ],
+      "counts": {
+        "1": 900,
+        "0": 1620,
+        "2": 358,
+        "3": 219
+      },
+      "kind_counts": {
+        "0": {
+          "original": 1440,
+          "NST_em": 58,
+          "NST_ma": 61,
+          "NST_bw": 61
+        },
+        "1": {
+          "original": 720,
+          "NST_em": 58,
+          "NST_ma": 60,
+          "NST_bw": 62
+        },
+        "2": {
+          "NST_ma": 62,
+          "original": 178,
+          "NST_bw": 59,
+          "NST_em": 59
+        },
+        "3": {
+          "NST_em": 219
+        }
+      },
+      "noise_bounds": {
+        "bw": [
+          347689,
+          461196
+        ],
+        "ma": [
+          347689,
+          461196
+        ],
+        "em": [
+          347689,
+          461196
+        ]
+      }
+    }
+  }
+}

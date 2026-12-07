@@ -34,3 +34,8 @@ Les seuils, les caractéristiques d’entrée et les classes sont uniquement des
 - Entraînement sur 1 000 fenêtres synthétiques et évaluation sur 998 fenêtres distinctes générées de la même façon (998/998 correctement classées). Ce score caractérise uniquement les cas construits par le générateur.
 - tests/test_modele.cpp a compilé sous MSVC et a réussi sur PC. Ce fichier et train_modele.py restent sur PC.
 - La compilation locale du sketch ESP32 a été bloquée au lancement d’Xtensa par Windows (Illegal System DLL Relocation). L’exécution dans Wokwi et la réception MQTT ont été observées dans les deux cas ci-dessus.
+
+
+## Démonstrateur IA
+
+La [variante CNN INT8 native et SVM](wokwi-cnn-native/README.md) possède son propre montage Wokwi et publie ses résultats sur le topic CNN.

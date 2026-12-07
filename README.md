@@ -12,11 +12,12 @@ ESPRIM Monastir · 5e année Génie Électronique Embarqué et Télécommunicati
 
 | Livrable | Lien |
 |---|---|
-| Rapport de conception (12 pages) | [Consulter le PDF](rapport/Rapport_Gilet_Connecte_Wearable.pdf) |
+| Rapport de conception (12 pages) | [Consulter le PDF](rapport/Rapport_TRAIL_VEST.pdf) |
 | Simulation 1 — Alertes locales | [Ouvrir Wokwi](https://wokwi.com/projects/480505323576424449) |
 | Simulation 2 — ESP32 et MQTT | [Ouvrir Wokwi](https://wokwi.com/projects/480500763758717953) |
 | Résultats, preuves et limites | [Matrice de validation](VALIDATION.md) |
 | Variante IA — SVM embarqué | [Essais, code et captures](simulation-partie2-ia/README.md) |
+| Simulation 3 — CNN INT8 natif et SVM | [Ouvrir Wokwi](https://wokwi.com/projects/482768998573986817) · [Guide et captures](simulation-partie2-ia/wokwi-cnn-native/README.md) |
 | Dépôt du projet | [GitHub](https://github.com/Khalifaa2002/gilet-connecte-wearable) |
 
 ## 1. Description du projet
@@ -31,7 +32,7 @@ TRAIL-VEST propose un gilet instrumenté capable d’acquérir des données phys
 
 Le textile contient les électrodes, la bande d’élongation thoracique, l’antenne et les pistes conductrices. Le pod électronique, placé au sternum, regroupe l’acquisition, le traitement, les capteurs intégrés, la communication et la batterie. Il est amovible pour permettre le lavage du textile sans exposer l’électronique.
 
-> **Périmètre réel :** ce projet est un dossier de conception d’architecture système préliminaire (SDD), accompagné de deux maquettes fonctionnelles ESP32 sur Wokwi. Les capteurs du gilet cible, l’antenne, le pipeline Edge AI et le pod n’ont pas été fabriqués ni validés physiquement. Les maquettes utilisent des entrées synthétiques et des règles logicielles. Le projet n’est pas un dispositif médical.
+> **Périmètre réel.** Le rapport décrit une architecture cible nRF5340. Trois maquettes ESP32 démontrent les alertes locales, la communication MQTT et l’exécution embarquée du CNN et du SVM.
 
 ## 2. Cahier des charges
 
@@ -44,7 +45,7 @@ Le textile contient les électrodes, la bande d’élongation thoracique, l’an
 | Sécurité RF | DAS inférieur à 2 W/kg sur 10 g, à vérifier |
 | Lavabilité | Pod amovible, 30 cycles de lavage textile à 30 °C visés |
 
-Les exigences détaillées, leurs critères d’acceptation et le plan d’essais figurent dans le [rapport](rapport/Rapport_Gilet_Connecte_Wearable.pdf), p. 1–2 et 11.
+Les exigences détaillées, leurs critères d’acceptation et le plan d’essais figurent dans le [rapport](rapport/Rapport_TRAIL_VEST.pdf), p. 1–2 et 11.
 
 ## 3. Étapes du travail réalisé
 
@@ -100,7 +101,7 @@ Interfaces retenues : SPI (AFE et IMU), I²C (température, haptique et PMIC), U
 4. Analyser : CNN 1D pour le rythme ECG, SVM pour la fatigue, filtre de Kalman pour l’estimation indirecte de la température centrale.
 5. Appliquer les règles de confirmation et déclencher l’alerte locale ; transmettre si la liaison est disponible.
 
-La quantification INT8 est une stratégie proposée. L’entraînement, la quantification effective, la mesure de latence et le déploiement sur nRF5340 restent à réaliser. Les seuils physiologiques sont des hypothèses à valider, pas des critères de diagnostic.
+La variante ESP32 intègre un CNN quantifié INT8. Le déploiement et la mesure de latence sur nRF5340 restent à réaliser.
 
 ### Innovation personnelle : antenne textile
 
@@ -316,8 +317,31 @@ try {
 - La compilation ESP32 locale a été bloquée par le lancement du compilateur Xtensa sous Windows. Les scénarios Wokwi ont été exécutés ; le test C++ hôte a réussi.
 - La reconnexion MQTT automatique en cours d’exécution et le défaut `sensor_ok:false` ne sont pas encore validés.
 
-Le plan d’essais complet est disponible dans le [rapport](rapport/Rapport_Gilet_Connecte_Wearable.pdf) et la [matrice de validation](VALIDATION.md).
+Le plan d’essais complet est disponible dans le [rapport](rapport/Rapport_TRAIL_VEST.pdf) et la [matrice de validation](VALIDATION.md).
 
 ## 10. Conclusion
 
 TRAIL-VEST combine une proposition de gilet instrumenté, une étude de traitement local, un dimensionnement énergétique et une étude d’antenne textile. Les deux maquettes Wokwi démontrent la logique d’alerte et la télémétrie MQTT sur données simulées. La prochaine étape est la réalisation d’un prototype physique et la validation expérimentale des performances de conception.
+
+
+## CNN ECG et SVM sur ESP32
+
+Le SVM linéaire, entraîné sur des données synthétiques, suit les cinq dernières mesures du pouls et détecte les hausses rapides. Le CNN ECG utilise quatre couches Conv1D (6 548 paramètres, 701 664 MAC). Il classe des fenêtres prétraitées de 1 024 points à 256 Hz (4 s, pas 512 points) en quatre catégories : normal, fibrillation auriculaire, ectopie, signal inexploitable.
+
+Le CNN a été entraîné une fois avec arrêt anticipé, puis quantifié en INT8. Le portage C/C++ natif conserve les poids, les biais et les paramètres de quantification du modèle TFLite. Les quatre scores INT8 concordent exactement sur 3 026 fenêtres vérifiées (test et quatre scénarios de démonstration). La compilation ESP32 locale et le démarrage Wokwi Web ont réussi.
+
+| Exactitude sur le test | FP32 | INT8 |
+|---|---:|---:|
+| ECG originaux | 51,55 % | 51,88 % |
+| Dégradation contrôlée | 79,30 % | 78,03 % |
+| Ensemble | 54,43 % | 54,60 % |
+
+La classe « signal inexploitable » représente une dégradation contrôlée. Les ECG sources sont séparés entre ensembles et les portions de bruit NST sont disjointes. Sources PhysioNet sous licence ODC-By 1.0 : [MIT-BIH Arrhythmia](https://physionet.org/content/mitdb/1.0.0/), [AFDB](https://physionet.org/content/afdb/1.0.0/) et [NSTDB](https://physionet.org/content/nstdb/1.0.0/).
+
+L’ESP32 exécute les deux modèles sur des entrées de démonstration. Le SVM de fatigue, le NLMS, le filtre de Kalman et le pipeline physiologique complet restent au stade de conception, ainsi que le portage vers nRF5340. Les estimations énergétiques et les latences Cortex-M33 restent des résultats de conception. La démonstration ne fournit aucune validation clinique.
+
+[Guide Wokwi et HiveMQ](simulation-partie2-ia/wokwi-cnn-native/README.md) · [Reproduction](simulation-partie2-ia/ecg-phase1/REPRODUCTION.md) · [Matrices de confusion](simulation-partie2-ia/wokwi-cnn/confusion.png)
+
+![Réception CNN et SVM dans HiveMQ](simulation-partie2-ia/wokwi-cnn-native/captures/cnn-svm-hivemq.png)
+
+Les sources de la variante finale sont dans `simulation-partie2-ia/wokwi-cnn-native/`. Les scripts et manifestes ECG sont dans `simulation-partie2-ia/ecg-phase1/`. Les deux simulations historiques restent dans `simulation-partie1/` et `simulation-partie2/`.

@@ -41,3 +41,8 @@ Les boutons représentent le choc et l’anomalie ECG. La maquette ne mesure ni 
 | Interruption avant 120 s | Sous 39 °C, le délai repart de zéro à la remontée de température | Confirmation de l’auteur et [test C++](../tests/test_partie1.cpp), sans capture Wokwi dédiée |
 
 Consulter la [matrice de validation](../VALIDATION.md) pour les preuves et la portée des essais.
+
+
+## Démonstrateur IA
+
+La [variante CNN INT8 native et SVM](../simulation-partie2-ia/wokwi-cnn-native/README.md) possède son propre montage Wokwi et publie ses résultats sur le topic CNN.

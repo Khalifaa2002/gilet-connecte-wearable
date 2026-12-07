@@ -1,0 +1,37 @@
+[
+  {
+    "db": "mitdb",
+    "record": "112",
+    "label": 0,
+    "start": 512,
+    "stride": 512
+  },
+  {
+    "db": "mitdb",
+    "record": "123",
+    "label": 0,
+    "start": 512,
+    "stride": 512
+  },
+  {
+    "db": "mitdb",
+    "record": "213",
+    "label": 2,
+    "start": 87040,
+    "stride": 512
+  },
+  {
+    "db": "afdb",
+    "record": "07859",
+    "label": 1,
+    "start": 512,
+    "stride": 512
+  },
+  {
+    "db": "afdb",
+    "record": "07910",
+    "label": 1,
+    "start": 825856,
+    "stride": 512
+  }
+]

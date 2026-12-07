@@ -63,3 +63,8 @@ Le broker est public. La liaison du sketch sur TCP 1883 est sans chiffrement. Se
 | Reprise après redémarrage | 86 bpm | 44,30 °C | Publications MQTT reprises, `alarm:true` | [Capture MQTT](../captures/partie2/reprise-wifi-mqtt-apres-redemarrage.png) |
 
 Les quatre captures MQTT montrent une humidité de 50 % et `sensor_ok:true`. Pour l’essai hors réseau, l’auteur a démarré la simulation avec un SSID invalide, puis a restauré `Wokwi-GUEST` et redémarré. La reprise a été observée après ce redémarrage. Le test de reconnexion automatique pendant une même exécution reste à faire. Voir la [matrice de validation](../VALIDATION.md).
+
+
+## Démonstrateur IA
+
+La [variante CNN INT8 native et SVM](../simulation-partie2-ia/wokwi-cnn-native/README.md) possède son propre montage Wokwi et publie ses résultats sur le topic CNN.

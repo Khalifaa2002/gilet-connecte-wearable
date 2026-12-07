@@ -1,6 +1,6 @@
 # Validation de TRAIL-VEST
 
-Les preuves concernent la [Partie 1, alertes locales](simulation-partie1/README.md), la [Partie 2, télémétrie](simulation-partie2/README.md) et les calculs du [rapport final](rapport/Rapport_Gilet_Connecte_Wearable.pdf). Les essais Wokwi ont été effectués par l’auteur sur des entrées synthétiques. Les temps de confirmation sont les délais du logiciel. Les captures fixes documentent les états observés.
+Les preuves concernent la [Partie 1, alertes locales](simulation-partie1/README.md), la [Partie 2, télémétrie](simulation-partie2/README.md) et les calculs du [rapport final](rapport/Rapport_TRAIL_VEST.pdf). Les essais Wokwi ont été effectués par l’auteur sur des entrées synthétiques. Les temps de confirmation sont les délais du logiciel. Les captures fixes documentent les états observés.
 
 ## Projets Wokwi de référence
 
@@ -91,3 +91,24 @@ Capacité nominale minimale calculée de **82,54 mAh** pour la cible de 48 h en 
 ## Captures historiques
 
 Les quatre images de [captures/historiques](captures/historiques) documentent la version initiale, dont l’essai combiné de dépassement du pouls et de la température. Elles sont conservées à titre d’archive. La matrice ci-dessus s’appuie sur les captures finales et le journal d’essai.
+
+
+## Vérification de la variante CNN native
+
+## CNN ECG et SVM sur ESP32
+
+Le SVM linéaire, entraîné sur des données synthétiques, suit les cinq dernières mesures du pouls et détecte les hausses rapides. Le CNN ECG utilise quatre couches Conv1D (6 548 paramètres, 701 664 MAC). Il classe des fenêtres prétraitées de 1 024 points à 256 Hz (4 s, pas 512 points) en quatre catégories : normal, fibrillation auriculaire, ectopie, signal inexploitable.
+
+Le CNN a été entraîné une fois avec arrêt anticipé, puis quantifié en INT8. Le portage C/C++ natif conserve les poids, les biais et les paramètres de quantification du modèle TFLite. Les quatre scores INT8 concordent exactement sur 3 026 fenêtres vérifiées (test et quatre scénarios de démonstration). La compilation ESP32 locale et le démarrage Wokwi Web ont réussi.
+
+| Exactitude sur le test | FP32 | INT8 |
+|---|---:|---:|
+| ECG originaux | 51,55 % | 51,88 % |
+| Dégradation contrôlée | 79,30 % | 78,03 % |
+| Ensemble | 54,43 % | 54,60 % |
+
+La classe « signal inexploitable » représente une dégradation contrôlée. Les ECG sources sont séparés entre ensembles et les portions de bruit NST sont disjointes. Sources PhysioNet sous licence ODC-By 1.0 : [MIT-BIH Arrhythmia](https://physionet.org/content/mitdb/1.0.0/), [AFDB](https://physionet.org/content/afdb/1.0.0/) et [NSTDB](https://physionet.org/content/nstdb/1.0.0/).
+
+L’ESP32 exécute les deux modèles sur des entrées de démonstration. Le SVM de fatigue, le NLMS, le filtre de Kalman et le pipeline physiologique complet restent au stade de conception, ainsi que le portage vers nRF5340. Les estimations énergétiques et les latences Cortex-M33 restent des résultats de conception. La démonstration ne fournit aucune validation clinique.
+
+Les [captures Wokwi et HiveMQ](simulation-partie2-ia/wokwi-cnn-native/README.md#captures-disponibles) documentent les scénarios FA et ectopie, le pouls rapide à 169 bpm, le retour du SVM à un état stable et la réception conjointe. Le démarrage et les quatre scénarios série ont été vérifiés par l’auteur. Le scénario normal est classé en FA.
