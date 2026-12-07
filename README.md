@@ -132,6 +132,8 @@ Le test C++ sur PC inclut le sketch final et simule les entrées et l’horloge 
 
 ### Partie 2 — Acquisition et télémétrie MQTT
 
+**Variante IA** — Un SVM embarqué détecte les hausses rapides du pouls simulé. [Code, procédure et captures HiveMQ](simulation-partie2-ia/README.md).
+
 [Ouvrir la simulation](https://wokwi.com/projects/480500763758717953) · [Guide](simulation-partie2/README.md) · [Code](simulation-partie2/sketch.ino) · [Montage](simulation-partie2/diagram.json) · [Bibliothèques](simulation-partie2/libraries.txt)
 
 Le potentiomètre simule le pouls et le DHT22 fournit une température ambiante et une humidité simulées. Toutes les 2 s, l’ESP32 acquiert les données et décide localement si une alerte doit être activée. Une tâche réseau FreeRTOS séparée gère le Wi-Fi et MQTT ; une file de longueur 1 transmet le dernier échantillon. Les seuils de la maquette sont un pouls > 140 bpm ou une température ≥ 39 °C.
