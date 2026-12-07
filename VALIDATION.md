@@ -49,6 +49,20 @@ PASS : pente initiale, chute 30 s, ECG 6 s, annulation, thermique 120 s et inter
 
 Les [commandes de reproduction](README.md#reproduire-les-résultats-sur-pc) isolent les artefacts dans un dossier temporaire.
 
+## Variante IA de la Partie 2
+
+Le 7 décembre 2026, les essais Wokwi et HiveMQ ont vérifié le démarrage du SVM sur l’ESP32 simulé et la réception de `ai_pulse` sur le topic `wearable/esprit/khalifa-demo-742/ia/telemetry`.
+
+| Scénario | Résultat observé | Preuve |
+|---|---|---|
+| Remplissage de la fenêtre | `initialisation` durant les quatre premières lectures, puis `sans_hausse_rapide` à la cinquième à 62 bpm | Journal série fourni pendant l’essai |
+| Pouls stable | 62 bpm, `sans_hausse_rapide` | [Capture HiveMQ](simulation-partie2-ia/captures/pouls-stable-62-bpm.png) |
+| Hausse brusque | 111 bpm, `hausse_rapide` | [Capture HiveMQ](simulation-partie2-ia/captures/hausse-rapide-111-bpm.png) |
+
+Les captures affichent 32 °C, 50 % d’humidité, `sensor_ok:true` et `alarm:false`. Le retour à la classe stable après sortie du saut de la fenêtre a été vérifié dans le test C++ sur PC. La réception de cette transition dans HiveMQ reste à vérifier.
+
+L’[entraînement reproductible](simulation-partie2-ia/train_modele.py) utilise 1 000 fenêtres synthétiques et classe correctement 998 fenêtres de test sur 998, générées par la même méthode. Le [test C++ du SVM](simulation-partie2-ia/tests/test_modele.cpp) a réussi. La compilation ESP32 locale a été bloquée par Xtensa sous Windows. L’essai Wokwi confirme le comportement sur données simulées. Les mesures et performances sur des données de sportifs restent à établir.
+
 ## Estimations énergétiques
 
 | Scénario | Autonomie estimée |

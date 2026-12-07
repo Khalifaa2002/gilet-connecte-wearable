@@ -16,6 +16,7 @@ ESPRIM Monastir · 5e année Génie Électronique Embarqué et Télécommunicati
 | Simulation 1 — Alertes locales | [Ouvrir Wokwi](https://wokwi.com/projects/480505323576424449) |
 | Simulation 2 — ESP32 et MQTT | [Ouvrir Wokwi](https://wokwi.com/projects/480500763758717953) |
 | Résultats, preuves et limites | [Matrice de validation](VALIDATION.md) |
+| Variante IA — SVM embarqué | [Essais, code et captures](simulation-partie2-ia/README.md) |
 | Dépôt du projet | [GitHub](https://github.com/Khalifaa2002/gilet-connecte-wearable) |
 
 ## 1. Description du projet
@@ -132,8 +133,6 @@ Le test C++ sur PC inclut le sketch final et simule les entrées et l’horloge 
 
 ### Partie 2 — Acquisition et télémétrie MQTT
 
-**Variante IA** — Un SVM embarqué détecte les hausses rapides du pouls simulé. [Code, procédure et captures HiveMQ](simulation-partie2-ia/README.md).
-
 [Ouvrir la simulation](https://wokwi.com/projects/480500763758717953) · [Guide](simulation-partie2/README.md) · [Code](simulation-partie2/sketch.ino) · [Montage](simulation-partie2/diagram.json) · [Bibliothèques](simulation-partie2/libraries.txt)
 
 Le potentiomètre simule le pouls et le DHT22 fournit une température ambiante et une humidité simulées. Toutes les 2 s, l’ESP32 acquiert les données et décide localement si une alerte doit être activée. Une tâche réseau FreeRTOS séparée gère le Wi-Fi et MQTT ; une file de longueur 1 transmet le dernier échantillon. Les seuils de la maquette sont un pouls > 140 bpm ou une température ≥ 39 °C.
@@ -154,6 +153,21 @@ Le potentiomètre simule le pouls et le DHT22 fournit une température ambiante 
 - Données synthétiques uniquement ; ne pas transmettre de données personnelles ou médicales sur ce broker public.
 
 L’essai de reprise a été réalisé après restauration du SSID et redémarrage. La reconnexion automatique sans redémarrage et le cas `sensor_ok:false` restent à tester.
+
+### Partie 2 avec IA embarquée
+
+Le SVM linéaire tourne sur l’ESP32 simulé. Toutes les 2 s, il analyse les cinq dernières lectures du pouls. Il utilise le plus grand saut entre deux lectures et la variation entre le début et la fin de la fenêtre. L’ESP32 publie le résultat dans le champ `ai_pulse`, sur le topic `wearable/esprit/khalifa-demo-742/ia/telemetry`.
+
+| Essai du 7 décembre 2026 | Pouls simulé | Résultat reçu dans HiveMQ | Preuve |
+|---|---:|---|---|
+| Pouls stable | 62 bpm | `ai_pulse: sans_hausse_rapide` | [Capture HiveMQ](simulation-partie2-ia/captures/pouls-stable-62-bpm.png) |
+| Hausse brusque | 111 bpm | `ai_pulse: hausse_rapide` | [Capture HiveMQ](simulation-partie2-ia/captures/hausse-rapide-111-bpm.png) |
+
+Les deux messages indiquent **32 °C**, **50 % d’humidité**, `sensor_ok:true` et `alarm:false`. L’alarme classique fonctionne séparément avec les seuils de la Partie 2. Le passage à `sans_hausse_rapide` après cinq lectures a aussi été observé dans le moniteur série au démarrage.
+
+Le modèle a été entraîné sur **1 000 fenêtres synthétiques**. Il a classé correctement **998 fenêtres de test sur 998**, distinctes des fenêtres d’entraînement et produites par le même générateur. Le test C++ sur PC a réussi. Ces résultats concernent le pouls simulé. Le pipeline physiologique décrit dans le rapport reste au stade de la conception.
+
+[Code, procédure Wokwi et fichiers de test](simulation-partie2-ia/README.md) · [Résultats et limites de validation](VALIDATION.md#variante-ia-de-la-partie-2)
 
 ### Comment lancer la démonstration
 
@@ -226,6 +240,7 @@ gilet-connecte-wearable/
 │   ├── libraries.txt
 │   ├── README.md
 │   └── sketch.ino
+├── simulation-partie2-ia/   # SVM, maquette, entraînement, tests et captures
 └── tests/
     └── test_partie1.cpp
 ```
